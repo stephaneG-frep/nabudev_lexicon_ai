@@ -1,0 +1,433 @@
+[
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "acronym": "JS",
+    "category": "languages",
+    "subcategory": "Langages web",
+    "level": "beginner",
+    "shortDefinition": "Le langage de programmation qui rend les pages web interactives.",
+    "simpleExplanation": "JavaScript permet à une page web de réagir à ce que tu fais : cliquer sur un bouton, remplir un formulaire, faire apparaître une fenêtre... sans lui, une page web resterait figée comme une affiche.",
+    "technicalExplanation": "JavaScript est un langage de programmation interprété, dynamiquement typé, multi-paradigme (impératif, orienté objet par prototypes, fonctionnel), historiquement conçu pour s'exécuter dans les navigateurs. Depuis Node.js, il s'exécute aussi côté serveur. Sa spécification standardisée est ECMAScript (ES6/ES2015 ayant introduit classes, modules, promesses...).",
+    "analogy": "Le système nerveux d'une page web : HTML est le squelette, CSS l'apparence, JavaScript ce qui réagit aux stimuli.",
+    "whatFor": "Ajouter de l'interactivité côté client, construire des applications web complètes, écrire des serveurs (Node.js).",
+    "whereEncountered": "Chaque site web interactif, applications web modernes (React, Vue), serveurs Node.js.",
+    "examples": ["document.addEventListener('click', ...)", "fetch('/api/data')", "const x = 5;"],
+    "technologies": ["Navigateurs web", "Node.js", "React", "Vue.js"],
+    "relatedTerms": ["typescript", "html", "css"],
+    "tags": ["langage", "web", "bases"],
+    "codeExamples": [
+      {
+        "language": "javascript",
+        "caption": "Manipulation simple du DOM",
+        "code": "document.querySelector('#bouton').addEventListener('click', () => {\n  alert('Bonjour !');\n});"
+      }
+    ],
+    "commonConfusions": ["JavaScript n'a aucun rapport avec Java malgré le nom proche : ce sont deux langages totalement différents créés par des équipes différentes."]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "acronym": "TS",
+    "category": "languages",
+    "subcategory": "Langages web",
+    "level": "intermediate",
+    "shortDefinition": "Un sur-ensemble de JavaScript qui ajoute un typage statique optionnel.",
+    "simpleExplanation": "TypeScript, c'est du JavaScript auquel on a ajouté la possibilité de préciser le type de chaque donnée (nombre, texte...), ce qui permet de détecter beaucoup d'erreurs avant même d'exécuter le code.",
+    "technicalExplanation": "TypeScript est un langage développé par Microsoft qui étend JavaScript avec un système de typage statique structurel, des interfaces, des génériques et des fonctionnalités avancées d'inférence de type. Il est transpilé (compilé) vers du JavaScript standard avant exécution, ce qui le rend compatible avec tout environnement JavaScript existant.",
+    "analogy": "JavaScript avec un correcteur orthographique et grammatical intégré qui repère les incohérences avant que tu n'appuies sur « envoyer ».",
+    "whatFor": "Fiabiliser de grandes bases de code JavaScript, détecter les erreurs de type à la compilation plutôt qu'en production.",
+    "whereEncountered": "Applications Angular, projets React/Vue de taille moyenne à grande, backends Node.js d'entreprise.",
+    "examples": ["function addition(a: number, b: number): number { return a + b; }", "interface Utilisateur { nom: string; age: number; }"],
+    "technologies": ["JavaScript", "Node.js", "Angular", "React"],
+    "relatedTerms": ["javascript"],
+    "tags": ["langage", "web", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "typescript",
+        "caption": "Typage d'une fonction et d'une interface",
+        "code": "interface Utilisateur {\n  nom: string;\n  age: number;\n}\n\nfunction saluer(u: Utilisateur): string {\n  return `Bonjour ${u.nom}`;\n}"
+      }
+    ],
+    "commonConfusions": ["Le typage de TypeScript disparaît totalement à l'exécution : c'est une vérification faite uniquement à la compilation, pas une protection runtime."]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "languages",
+    "subcategory": "Langages généralistes",
+    "level": "beginner",
+    "shortDefinition": "Un langage de programmation généraliste réputé pour sa syntaxe simple et lisible.",
+    "simpleExplanation": "Python est souvent le premier langage qu'on apprend car sa syntaxe ressemble à de l'anglais courant : peu de symboles compliqués, une indentation qui structure le code naturellement.",
+    "technicalExplanation": "Python est un langage interprété, à typage dynamique fort, orienté objet et multi-paradigme, dont la syntaxe repose sur l'indentation pour délimiter les blocs de code plutôt que sur des accolades. Sa vaste bibliothèque standard et son écosystème de paquets (pip) en font un choix privilégié pour le scripting, le web, la data science et le machine learning.",
+    "analogy": "Un couteau suisse de la programmation : moins spécialisé qu'un langage bas niveau, mais utile dans énormément de contextes différents.",
+    "whatFor": "Scripting, automatisation, data science, machine learning, backends web (Django, Flask).",
+    "whereEncountered": "Scripts d'automatisation, notebooks Jupyter, IA/ML, backends web, outils en ligne de commande.",
+    "examples": ["print('Bonjour')", "for i in range(10): ...", "def addition(a, b): return a + b"],
+    "technologies": ["Django", "Flask", "NumPy", "Pandas", "pip"],
+    "relatedTerms": [],
+    "tags": ["langage", "généraliste", "bases"],
+    "codeExamples": [
+      {
+        "language": "python",
+        "caption": "Une fonction Python simple",
+        "code": "def addition(a, b):\n    return a + b\n\nprint(addition(2, 3))  # 5"
+      }
+    ],
+    "commonConfusions": ["L'indentation en Python n'est pas juste une question de style : elle fait partie de la syntaxe et une indentation incorrecte provoque une erreur."]
+  },
+  {
+    "id": "java",
+    "name": "Java",
+    "category": "languages",
+    "subcategory": "Langages généralistes",
+    "level": "intermediate",
+    "shortDefinition": "Un langage orienté objet compilé, conçu pour tourner sur n'importe quelle plateforme via sa machine virtuelle.",
+    "simpleExplanation": "Java suit le principe « écrit une fois, exécute partout » : le code Java est compilé vers un format intermédiaire (bytecode) que la machine virtuelle Java (JVM) peut exécuter sur Windows, Linux, macOS ou Android sans modification.",
+    "technicalExplanation": "Java est un langage orienté objet, statiquement typé, compilé vers un bytecode exécuté par la Java Virtual Machine (JVM), ce qui assure sa portabilité multiplateforme. Il dispose d'un ramasse-miettes (garbage collector) automatique, d'un typage fort et d'un vaste écosystème d'entreprise (Spring, Android historique).",
+    "analogy": "Une lettre traduite dans une langue universelle (le bytecode) que n'importe quel interprète (la JVM) peut ensuite lire, quel que soit le pays.",
+    "whatFor": "Applications d'entreprise, backends robustes à grande échelle, développement Android historique.",
+    "whereEncountered": "Systèmes bancaires, applications Android (avant Kotlin), serveurs d'entreprise.",
+    "examples": ["public static void main(String[] args) {...}", "List<String> noms = new ArrayList<>();"],
+    "technologies": ["JVM", "Spring", "Android", "Maven"],
+    "relatedTerms": ["kotlin"],
+    "tags": ["langage", "généraliste", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "java",
+        "caption": "Classe Java minimale",
+        "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Bonjour Java\");\n  }\n}"
+      }
+    ],
+    "commonConfusions": ["Java n'est pas interprété directement comme Python : il est d'abord compilé en bytecode, ce qui lui donne de meilleures performances."]
+  },
+  {
+    "id": "kotlin",
+    "name": "Kotlin",
+    "category": "languages",
+    "subcategory": "Langages mobiles",
+    "level": "intermediate",
+    "shortDefinition": "Un langage moderne, concis et interopérable avec Java, devenu le langage officiel du développement Android.",
+    "simpleExplanation": "Kotlin fait la même chose que Java mais avec beaucoup moins de code répétitif à écrire, tout en restant capable d'utiliser directement les bibliothèques Java existantes.",
+    "technicalExplanation": "Kotlin est un langage statiquement typé développé par JetBrains, interopérable à 100% avec Java et compilé vers du bytecode JVM (ou vers du JavaScript, ou du code natif via Kotlin/Native). Il introduit la null-safety au niveau du système de types, des fonctions d'extension et une syntaxe nettement plus concise que Java.",
+    "analogy": "Une version allégée et modernisée de Java, comme une réécriture d'un vieux manuel technique en langage plus clair, sans en changer le contenu.",
+    "whatFor": "Développement Android moderne, backends JVM concis, projets multiplateformes (Kotlin Multiplatform).",
+    "whereEncountered": "Applications Android modernes, certains backends d'entreprise.",
+    "examples": ["fun addition(a: Int, b: Int) = a + b", "val nom: String? = null"],
+    "technologies": ["JVM", "Android", "Kotlin Multiplatform"],
+    "relatedTerms": ["java"],
+    "tags": ["langage", "mobile", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "kotlin",
+        "caption": "Fonction Kotlin concise",
+        "code": "fun addition(a: Int, b: Int): Int = a + b\n\nfun main() {\n    println(addition(2, 3))\n}"
+      }
+    ],
+    "commonConfusions": ["Kotlin n'a pas remplacé Java sur la JVM en général, uniquement sur Android où Google en a fait le langage recommandé en 2019."]
+  },
+  {
+    "id": "swift",
+    "name": "Swift",
+    "category": "languages",
+    "subcategory": "Langages mobiles",
+    "level": "intermediate",
+    "shortDefinition": "Le langage moderne d'Apple pour développer des applications iOS, macOS, watchOS et tvOS.",
+    "simpleExplanation": "Swift est le langage créé par Apple pour remplacer Objective-C : plus sûr, plus rapide à écrire et plus facile à lire, utilisé pour toutes les nouvelles applications iOS et Mac.",
+    "technicalExplanation": "Swift est un langage compilé, statiquement typé, conçu par Apple avec un fort accent sur la sécurité mémoire (optionnels pour éviter les erreurs de valeur nulle, gestion automatique de la mémoire par comptage de références - ARC). Il a remplacé Objective-C comme langage principal de l'écosystème Apple depuis 2014.",
+    "analogy": "Le successeur nettement plus sûr et plus rapide à utiliser d'un ancien langage (Objective-C), comme une nouvelle génération d'outils remplaçant les précédents.",
+    "whatFor": "Développement natif d'applications iOS, macOS, watchOS et tvOS.",
+    "whereEncountered": "App Store, applications Apple natives, SwiftUI.",
+    "examples": ["func addition(a: Int, b: Int) -> Int { a + b }", "var nom: String? = nil"],
+    "technologies": ["iOS", "SwiftUI", "Xcode"],
+    "relatedTerms": [],
+    "tags": ["langage", "mobile", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "swift",
+        "caption": "Fonction Swift simple",
+        "code": "func addition(a: Int, b: Int) -> Int {\n    return a + b\n}\n\nprint(addition(a: 2, b: 3))"
+      }
+    ],
+    "commonConfusions": ["Swift n'est pas dérivé de JavaScript malgré la ressemblance de nom avec certains frameworks JS : c'est un langage compilé natif indépendant."]
+  },
+  {
+    "id": "dart",
+    "name": "Dart",
+    "category": "languages",
+    "subcategory": "Langages mobiles",
+    "level": "beginner",
+    "shortDefinition": "Le langage de programmation développé par Google, utilisé principalement avec le framework Flutter.",
+    "simpleExplanation": "Dart est le langage dans lequel s'écrit une application Flutter. Sa syntaxe ressemble à celle de Java ou JavaScript, et il a été pensé pour compiler très rapidement du code et offrir le hot reload.",
+    "technicalExplanation": "Dart est un langage orienté objet, à typage statique avec inférence de type, développé par Google. Il peut être compilé Just-In-Time (JIT, pour le développement rapide avec hot reload) ou Ahead-Of-Time (AOT, pour des binaires natifs performants en production) vers ARM, x64 ou JavaScript (pour le web).",
+    "analogy": "Le moteur sous le capot d'une voiture Flutter : la carrosserie (l'interface) est dessinée par Flutter, mais c'est Dart qui exécute toute la logique.",
+    "whatFor": "Écrire la logique et l'interface des applications Flutter (mobile, web, desktop).",
+    "whereEncountered": "Tout code source d'une application Flutter, y compris cette application.",
+    "examples": ["void main() { print('Bonjour'); }", "final nom = 'Ada';", "class Personne { ... }"],
+    "technologies": ["Flutter"],
+    "relatedTerms": ["flutter"],
+    "tags": ["langage", "mobile", "bases"],
+    "codeExamples": [
+      {
+        "language": "dart",
+        "caption": "Programme Dart minimal",
+        "code": "void main() {\n  final nom = 'Ada';\n  print('Bonjour $nom');\n}"
+      }
+    ],
+    "commonConfusions": ["Dart peut être utilisé sans Flutter (scripts, serveurs avec Dart Frog...), mais dans la pratique il est presque toujours associé à Flutter."]
+  },
+  {
+    "id": "c",
+    "name": "C",
+    "category": "languages",
+    "subcategory": "Langages bas niveau",
+    "level": "advanced",
+    "shortDefinition": "Un langage de programmation bas niveau, compilé, proche du matériel, à la base de nombreux autres langages.",
+    "simpleExplanation": "Le C permet de contrôler très précisément la mémoire et le matériel de l'ordinateur, sans les protections automatiques présentes dans des langages plus récents. C'est le langage sur lequel reposent de nombreux systèmes d'exploitation.",
+    "technicalExplanation": "C est un langage impératif, compilé, statiquement typé, offrant un accès direct à la mémoire via les pointeurs et ne fournissant aucune gestion automatique de la mémoire (allocation et libération manuelles). Sa proximité avec le matériel en fait un langage de choix pour les systèmes d'exploitation, les pilotes et les systèmes embarqués, mais aussi une source fréquente de bugs mémoire (fuites, débordements de tampon).",
+    "analogy": "Conduire une voiture entièrement manuelle sans aucune assistance électronique : un contrôle total, mais aucune protection en cas d'erreur.",
+    "whatFor": "Systèmes d'exploitation, pilotes, systèmes embarqués, programmation où la performance et le contrôle mémoire sont critiques.",
+    "whereEncountered": "Noyau Linux, microcontrôleurs, systèmes embarqués, cours de programmation bas niveau.",
+    "examples": ["int addition(int a, int b) { return a + b; }", "malloc(sizeof(int) * 10);"],
+    "technologies": ["Linux", "Systèmes embarqués"],
+    "relatedTerms": ["cpp"],
+    "tags": ["langage", "bas niveau", "avancé"],
+    "codeExamples": [
+      {
+        "language": "c",
+        "caption": "Fonction C simple",
+        "code": "#include <stdio.h>\n\nint addition(int a, int b) {\n    return a + b;\n}\n\nint main() {\n    printf(\"%d\\n\", addition(2, 3));\n    return 0;\n}"
+      }
+    ],
+    "commonConfusions": ["Le C ne gère pas automatiquement la mémoire : oublier un `free()` après un `malloc()` provoque une fuite mémoire, contrairement à des langages avec ramasse-miettes."]
+  },
+  {
+    "id": "cpp",
+    "name": "C++",
+    "category": "languages",
+    "subcategory": "Langages bas niveau",
+    "level": "advanced",
+    "shortDefinition": "Une extension orientée objet et performante du langage C, utilisée pour les logiciels exigeants en performance.",
+    "simpleExplanation": "C++ reprend tout ce que fait le C et y ajoute la programmation orientée objet (classes, héritage) et des fonctionnalités modernes, tout en gardant un contrôle très fin sur la mémoire et la performance.",
+    "technicalExplanation": "C++ est un langage multi-paradigme (procédural, orienté objet, générique via les templates) compilé, offrant à la fois un accès bas niveau à la mémoire (comme le C) et des abstractions de haut niveau (classes, exceptions, bibliothèque standard STL). Il permet une gestion mémoire manuelle ou semi-automatique via des pointeurs intelligents (smart pointers).",
+    "analogy": "Le C avec une boîte à outils supplémentaire : mêmes capacités de contrôle fin, avec en plus des mécanismes pour organiser du code complexe.",
+    "whatFor": "Moteurs de jeux vidéo, logiciels haute performance, systèmes embarqués complexes, applications temps réel.",
+    "whereEncountered": "Moteurs de jeu (Unreal Engine), logiciels de calcul intensif, trading haute fréquence.",
+    "examples": ["class Personne { public: std::string nom; };", "std::vector<int> nombres;"],
+    "technologies": ["Unreal Engine", "Qt"],
+    "relatedTerms": ["c"],
+    "tags": ["langage", "bas niveau", "avancé"],
+    "codeExamples": [
+      {
+        "language": "cpp",
+        "caption": "Classe C++ simple",
+        "code": "#include <iostream>\n\nclass Personne {\npublic:\n  std::string nom;\n  void saluer() { std::cout << \"Bonjour \" << nom << std::endl; }\n};"
+      }
+    ],
+    "commonConfusions": ["Un fichier `.c` ne se compile pas forcément comme du C++ : les deux langages ont des règles différentes, même si la syntaxe se ressemble."]
+  },
+  {
+    "id": "csharp",
+    "name": "C#",
+    "category": "languages",
+    "subcategory": "Langages généralistes",
+    "level": "intermediate",
+    "shortDefinition": "Un langage orienté objet créé par Microsoft, principal langage de l'écosystème .NET et du moteur Unity.",
+    "simpleExplanation": "C# (prononcé « C sharp ») est le langage principal de Microsoft pour créer des applications Windows, des sites web (.NET) et des jeux vidéo (avec Unity).",
+    "technicalExplanation": "C# est un langage statiquement typé, orienté objet, compilé vers un bytecode intermédiaire (CIL) exécuté par le runtime .NET (CLR), qui assure la portabilité multiplateforme depuis .NET Core. Il combine une syntaxe proche de Java/C++ avec des fonctionnalités modernes comme LINQ, les propriétés et le typage nullable.",
+    "analogy": "L'équivalent de Java dans l'écosystème Microsoft : même logique de machine virtuelle portable, mais avec ses propres outils et sa propre syntaxe.",
+    "whatFor": "Applications Windows, backends web ASP.NET, jeux vidéo avec Unity.",
+    "whereEncountered": "Applications d'entreprise Microsoft, jeux vidéo développés avec Unity.",
+    "examples": ["public int Addition(int a, int b) => a + b;", "var noms = new List<string>();"],
+    "technologies": [".NET", "Unity", "ASP.NET"],
+    "relatedTerms": ["java"],
+    "tags": ["langage", "généraliste", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "csharp",
+        "caption": "Méthode C# simple",
+        "code": "public class Calculatrice {\n    public int Addition(int a, int b) => a + b;\n}"
+      }
+    ],
+    "commonConfusions": ["C# n'est pas lié à C ou C++ au-delà du nom : sa syntaxe s'en inspire, mais son fonctionnement (runtime managé) est proche de Java."]
+  },
+  {
+    "id": "php",
+    "name": "PHP",
+    "category": "languages",
+    "subcategory": "Langages web",
+    "level": "beginner",
+    "shortDefinition": "Un langage de script côté serveur historiquement dominant pour générer des pages web dynamiques.",
+    "simpleExplanation": "PHP tourne sur le serveur pour construire une page web dynamiquement (afficher les bons articles, gérer un panier...) avant de l'envoyer au navigateur du visiteur.",
+    "technicalExplanation": "PHP est un langage de script interprété, à typage dynamique, principalement conçu pour le développement web côté serveur : il s'exécute sur le serveur, produit du HTML (ou du JSON pour une API) qui est ensuite envoyé au client. Il propulse historiquement une part très importante du web, notamment via WordPress.",
+    "analogy": "Le cuisinier en cuisine qui prépare le plat (la page HTML) avant de l'apporter au client (le navigateur), qui ne voit jamais la préparation.",
+    "whatFor": "Sites web dynamiques, CMS (WordPress), APIs backend.",
+    "whereEncountered": "WordPress (plus de 40% des sites web), Laravel, Symfony.",
+    "examples": ["<?php echo 'Bonjour'; ?>", "$noms = ['Ada', 'Alan'];"],
+    "technologies": ["WordPress", "Laravel", "Symfony"],
+    "relatedTerms": ["html", "http"],
+    "tags": ["langage", "web", "bases"],
+    "codeExamples": [
+      {
+        "language": "php",
+        "caption": "Script PHP minimal",
+        "code": "<?php\nfunction addition($a, $b) {\n    return $a + $b;\n}\n\necho addition(2, 3); // 5\n?>"
+      }
+    ],
+    "commonConfusions": ["PHP ne s'exécute jamais dans le navigateur du visiteur : contrairement à JavaScript, tout son code tourne côté serveur avant l'envoi de la page."]
+  },
+  {
+    "id": "go",
+    "name": "Go",
+    "acronym": "Golang",
+    "category": "languages",
+    "subcategory": "Langages backend",
+    "level": "intermediate",
+    "shortDefinition": "Un langage compilé créé par Google, réputé pour sa simplicité et sa gestion native de la concurrence.",
+    "simpleExplanation": "Go a été conçu pour être simple à apprendre et très rapide à compiler, tout en rendant facile l'exécution de plusieurs tâches en même temps (concurrence), ce qui en fait un choix populaire pour les serveurs.",
+    "technicalExplanation": "Go (ou Golang) est un langage compilé, statiquement typé, avec ramasse-miettes, conçu par Google pour privilégier la simplicité syntaxique, des temps de compilation très rapides et une gestion native de la concurrence via les goroutines (threads légers) et les channels. Il est largement utilisé pour les outils d'infrastructure (Docker, Kubernetes sont écrits en Go).",
+    "analogy": "Un atelier conçu pour que plusieurs ouvriers (goroutines) travaillent efficacement en parallèle sans se marcher dessus, grâce à des lignes de communication claires (channels).",
+    "whatFor": "Services backend performants, outils en ligne de commande, infrastructure cloud.",
+    "whereEncountered": "Docker, Kubernetes, services backend à haute performance.",
+    "examples": ["func addition(a int, b int) int { return a + b }", "go func() { ... }()"],
+    "technologies": ["Docker", "Kubernetes"],
+    "relatedTerms": [],
+    "tags": ["langage", "backend", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "go",
+        "caption": "Fonction Go simple",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc addition(a int, b int) int {\n    return a + b\n}\n\nfunc main() {\n    fmt.Println(addition(2, 3))\n}"
+      }
+    ],
+    "commonConfusions": ["Go n'a pas de classes ni d'héritage comme Java : il privilégie la composition via des interfaces et des structures (structs)."]
+  },
+  {
+    "id": "rust",
+    "name": "Rust",
+    "category": "languages",
+    "subcategory": "Langages bas niveau",
+    "level": "advanced",
+    "shortDefinition": "Un langage compilé, aussi performant que le C++, qui élimine les bugs mémoire grâce à son système d'emprunt (ownership) vérifié à la compilation.",
+    "simpleExplanation": "Rust garantit qu'un programme ne plantera pas à cause d'une erreur de gestion de mémoire, en vérifiant ces règles avant même que le programme ne s'exécute — sans pour autant utiliser de ramasse-miettes qui ralentirait l'exécution.",
+    "technicalExplanation": "Rust est un langage compilé, statiquement typé, dont le compilateur applique un système de propriété (ownership) et d'emprunt (borrowing) garantissant la sécurité mémoire et l'absence de data races à la compilation, sans ramasse-miettes. Il offre des performances comparables au C/C++ tout en éliminant toute une classe de bugs mémoire courants dans ces langages.",
+    "analogy": "Un inspecteur du bâtiment qui vérifie tous les plans avant la construction, pour garantir qu'aucun mur ne s'effondrera une fois le bâtiment achevé.",
+    "whatFor": "Systèmes où performance et sécurité mémoire sont critiques : navigateurs, systèmes d'exploitation, outils réseau.",
+    "whereEncountered": "Moteur de rendu de Firefox, outils en ligne de commande modernes, systèmes embarqués sécurisés.",
+    "examples": ["fn addition(a: i32, b: i32) -> i32 { a + b }", "let mut x = 5;"],
+    "technologies": [],
+    "relatedTerms": ["c", "cpp"],
+    "tags": ["langage", "bas niveau", "avancé"],
+    "codeExamples": [
+      {
+        "language": "rust",
+        "caption": "Fonction Rust simple",
+        "code": "fn addition(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    println!(\"{}\", addition(2, 3));\n}"
+      }
+    ],
+    "commonConfusions": ["Rust n'utilise pas de ramasse-miettes contrairement à Java, Python ou Dart : la mémoire est libérée automatiquement mais de façon déterministe, via les règles d'ownership vérifiées à la compilation."]
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "acronym": "SQL",
+    "category": "languages",
+    "subcategory": "Langages de données",
+    "level": "beginner",
+    "shortDefinition": "Le langage standard pour interroger et manipuler les données d'une base de données relationnelle.",
+    "simpleExplanation": "SQL permet de demander à une base de données de te donner des informations précises (« tous les clients de Paris »), ou de les modifier, avec des instructions proches de phrases en anglais.",
+    "technicalExplanation": "SQL (Structured Query Language) est un langage déclaratif standardisé pour interroger (`SELECT`), insérer (`INSERT`), modifier (`UPDATE`) et supprimer (`DELETE`) des données dans une base de données relationnelle, ainsi que pour définir sa structure (`CREATE TABLE`). Contrairement à un langage impératif, on y décrit le résultat voulu plutôt que les étapes pour l'obtenir.",
+    "analogy": "Remplir une demande précise à un guichet administratif : tu formules ce que tu veux obtenir, sans avoir à expliquer comment l'employé doit fouiller les archives.",
+    "whatFor": "Extraire, filtrer, agréger et modifier des données stockées dans une base relationnelle.",
+    "whereEncountered": "Toute application utilisant une base de données relationnelle (PostgreSQL, MySQL, SQLite...).",
+    "examples": ["SELECT * FROM utilisateurs WHERE ville = 'Paris';", "INSERT INTO articles (titre) VALUES ('Bonjour');"],
+    "technologies": ["PostgreSQL", "MySQL", "SQLite"],
+    "relatedTerms": [],
+    "tags": ["langage", "données", "bases"],
+    "codeExamples": [
+      {
+        "language": "sql",
+        "caption": "Requête SQL simple",
+        "code": "SELECT nom, email\nFROM utilisateurs\nWHERE actif = true\nORDER BY nom;"
+      }
+    ],
+    "commonConfusions": ["SQL n'est pas un langage de programmation généraliste comme Python : on ne peut pas y écrire une application complète, seulement interroger et manipuler des données."]
+  },
+  {
+    "id": "bash",
+    "name": "Bash",
+    "acronym": "Bourne Again SHell",
+    "category": "languages",
+    "subcategory": "Langages de script",
+    "level": "intermediate",
+    "shortDefinition": "Le langage de script le plus utilisé pour automatiser des tâches dans un terminal Linux/macOS.",
+    "simpleExplanation": "Bash est à la fois le shell le plus courant sous Linux/macOS et un vrai langage de script permettant d'écrire des petits programmes pour automatiser des tâches (installer des outils, déployer une application).",
+    "technicalExplanation": "Bash (Bourne Again SHell) est un shell Unix et un langage de script associé, supportant variables, conditions, boucles et pipes, largement utilisé pour l'automatisation système et les scripts de build/déploiement (CI/CD). Sa syntaxe, parfois peu intuitive pour les gros scripts, reste omniprésente dans l'écosystème Linux.",
+    "analogy": "La langue commune parlée par la majorité des outils système Linux/macOS pour se donner des instructions entre eux.",
+    "whatFor": "Automatiser des tâches répétitives, écrire des scripts de build/déploiement, piloter des outils en ligne de commande.",
+    "whereEncountered": "Scripts CI/CD, scripts d'installation, terminal Linux/macOS par défaut.",
+    "examples": ["#!/bin/bash", "for f in *.txt; do echo $f; done"],
+    "technologies": ["Linux", "macOS"],
+    "relatedTerms": ["shell", "terminal"],
+    "tags": ["langage", "linux", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Un script Bash simple",
+        "code": "#!/bin/bash\nfor fichier in *.dart; do\n  echo \"Fichier trouvé : $fichier\"\ndone"
+      }
+    ],
+    "commonConfusions": ["Bash n'est pas le seul shell existant : Zsh (par défaut sur macOS récent) et Fish en sont des alternatives, avec des syntaxes proches mais non totalement identiques."]
+  },
+  {
+    "id": "powershell",
+    "name": "PowerShell",
+    "category": "languages",
+    "subcategory": "Langages de script",
+    "level": "intermediate",
+    "shortDefinition": "Le shell et langage de script de Microsoft, manipulant des objets structurés plutôt que du simple texte.",
+    "simpleExplanation": "PowerShell est l'équivalent de Bash pour Windows, avec une différence notable : au lieu de manipuler du texte brut entre les commandes, il fait circuler de vrais objets structurés, ce qui simplifie certains traitements complexes.",
+    "technicalExplanation": "PowerShell est un shell et langage de script développé par Microsoft, dont la particularité majeure est que les commandes (cmdlets) échangent entre elles des objets .NET structurés via les pipes, plutôt que du simple texte comme dans les shells Unix traditionnels. Il est aujourd'hui multiplateforme (PowerShell Core fonctionne aussi sous Linux/macOS).",
+    "analogy": "Une chaîne de production où chaque poste se transmet des pièces déjà étiquetées et structurées, plutôt que de simples morceaux de papier à réinterpréter à chaque étape.",
+    "whatFor": "Administrer des systèmes Windows, automatiser des tâches avec une manipulation de données structurée.",
+    "whereEncountered": "Administration système Windows, scripts CI/CD sur des agents Windows.",
+    "examples": ["Get-Process | Where-Object { $_.CPU -gt 100 }"],
+    "technologies": ["Windows", ".NET"],
+    "relatedTerms": ["bash", "shell"],
+    "tags": ["langage", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "powershell",
+        "caption": "Une commande PowerShell simple",
+        "code": "Get-ChildItem -Path . -Filter *.dart | ForEach-Object { Write-Host $_.Name }"
+      }
+    ],
+    "commonConfusions": ["PowerShell n'est pas limité à Windows depuis PowerShell Core (v6+) : il tourne aussi nativement sous Linux et macOS, même s'il reste surtout associé à l'écosystème Microsoft."]
+  },
+  {
+    "id": "assembleur",
+    "name": "Assembleur",
+    "acronym": "Assembly",
+    "category": "languages",
+    "subcategory": "Langages bas niveau",
+    "level": "advanced",
+    "shortDefinition": "Un langage de très bas niveau où chaque instruction correspond directement à une instruction du processeur.",
+    "simpleExplanation": "L'assembleur est le langage le plus proche de ce que le processeur comprend réellement : chaque ligne correspond presque directement à une instruction physique du matériel, sans quasiment aucune abstraction.",
+    "technicalExplanation": "Le langage assembleur offre une correspondance quasi directe avec le jeu d'instructions d'une architecture processeur donnée (x86, ARM), manipulant explicitement les registres et la mémoire, sans les abstractions des langages de haut niveau (types complexes, gestion automatique de la mémoire). Il est spécifique à chaque architecture matérielle, contrairement aux langages de haut niveau généralement portables.",
+    "analogy": "Donner des instructions motrices extrêmement précises muscle par muscle, plutôt qu'une instruction générale comme « lève le bras ».",
+    "whatFor": "Optimisation extrême de performance, développement de systèmes embarqués très contraints, compréhension du fonctionnement matériel, rétro-ingénierie.",
+    "whereEncountered": "Cours d'architecture des ordinateurs, optimisation de code critique, analyse de sécurité bas niveau (reverse engineering).",
+    "examples": ["MOV AX, 5", "ADD BX, AX"],
+    "technologies": ["x86", "ARM"],
+    "relatedTerms": ["c", "compiler"],
+    "tags": ["langage", "bas niveau", "avancé"],
+    "codeExamples": [
+      {
+        "language": "asm",
+        "caption": "Quelques instructions assembleur x86 simples",
+        "code": "MOV AX, 5    ; charge 5 dans le registre AX\nADD AX, 3    ; ajoute 3 à AX\n; AX contient maintenant 8"
+      }
+    ],
+    "commonConfusions": ["Il n'existe pas UN seul assembleur universel : chaque architecture de processeur (x86, ARM, RISC-V...) a son propre jeu d'instructions et donc son propre langage assembleur, non portable d'une architecture à l'autre."]
+  }
+]

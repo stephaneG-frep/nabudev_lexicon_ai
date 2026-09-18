@@ -1,0 +1,414 @@
+[
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "beginner",
+    "shortDefinition": "Le logiciel de contrôle de version le plus utilisé, qui suit l'historique des modifications d'un projet.",
+    "simpleExplanation": "Git est l'outil installé sur ton ordinateur qui garde en mémoire chaque modification faite sur ton projet, te permettant de revenir en arrière, de travailler en parallèle sur plusieurs versions (branches) et de collaborer avec d'autres développeurs.",
+    "technicalExplanation": "Git est un système de contrôle de version distribué : chaque copie locale du dépôt contient l'historique complet du projet (contrairement aux systèmes centralisés plus anciens comme SVN), ce qui permet de travailler hors ligne et rend la collaboration résiliente à la panne d'un serveur central. Il fonctionne entièrement en ligne de commande, indépendamment de toute plateforme d'hébergement.",
+    "analogy": "Un système de sauvegardes automatiques et horodatées d'un document, où chaque version reste consultable et où plusieurs personnes peuvent travailler sur des copies parallèles avant de fusionner leur travail.",
+    "whatFor": "Suivre l'historique d'un projet, collaborer à plusieurs sans écraser le travail des autres, revenir en arrière en cas d'erreur.",
+    "whereEncountered": "Quasiment tout projet de développement logiciel professionnel.",
+    "examples": ["git init", "git status", "git log"],
+    "technologies": ["Git"],
+    "relatedTerms": ["depot", "commit", "github", "gitlab"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Initialiser un dépôt Git",
+        "code": "git init\ngit add .\ngit commit -m \"Premier commit\""
+      }
+    ],
+    "commonConfusions": ["Git ≠ GitHub : Git est l'outil de versionnage local en ligne de commande, GitHub est un service en ligne qui héberge des dépôts Git et y ajoute des fonctionnalités de collaboration."]
+  },
+  {
+    "id": "commit",
+    "name": "Commit",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "beginner",
+    "shortDefinition": "Un instantané enregistré des modifications apportées à un projet à un instant donné.",
+    "simpleExplanation": "Un commit, c'est comme sauvegarder une version de ton projet avec une étiquette expliquant ce que tu as changé, pour pouvoir y revenir plus tard si besoin.",
+    "technicalExplanation": "Un commit est un objet Git immuable qui capture l'état complet du dépôt à un instant donné, référencé par un hash SHA-1 unique. Il contient un pointeur vers l'arbre de fichiers, un ou plusieurs commits parents (formant l'historique), l'auteur, la date et un message décrivant les changements.",
+    "analogy": "Une photo de l'état complet d'un projet, horodatée et légendée, que tu peux consulter ou restaurer à tout moment.",
+    "whatFor": "Garder un historique clair et réversible des modifications d'un projet.",
+    "whereEncountered": "Chaque sauvegarde de code avec Git, quel que soit le projet.",
+    "examples": ["git commit -m \"Corrige le bug de connexion\"", "git log"],
+    "technologies": ["Git", "GitHub", "GitLab"],
+    "relatedTerms": ["branche", "merge"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Créer un commit",
+        "code": "git add fichier.dart\ngit commit -m \"Ajoute la validation du formulaire\""
+      }
+    ],
+    "commonConfusions": ["`git add` ne crée pas de commit : il prépare seulement les fichiers (staging) qui seront inclus dans le prochain commit."]
+  },
+  {
+    "id": "branche",
+    "name": "Branche",
+    "acronym": "Branch",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "beginner",
+    "shortDefinition": "Une ligne de développement indépendante permettant de travailler sans affecter le code principal.",
+    "simpleExplanation": "Une branche permet de développer une nouvelle fonctionnalité ou de corriger un bug dans une copie parallèle du projet, sans perturber le travail des autres tant que ce n'est pas terminé.",
+    "technicalExplanation": "Une branche Git est un pointeur mobile et léger vers un commit, permettant de faire diverger l'historique du projet. Créer une branche ne duplique pas les fichiers : c'est une opération quasi instantanée, ce qui encourage un usage fréquent (une branche par fonctionnalité ou correctif).",
+    "analogy": "Un brouillon séparé du document principal, que l'on peut modifier librement avant de décider de fusionner les changements dans la version officielle.",
+    "whatFor": "Isoler le développement d'une fonctionnalité ou d'un correctif du code stable.",
+    "whereEncountered": "Tout flux de travail Git en équipe (GitFlow, trunk-based development).",
+    "examples": ["git branch feature/login", "git checkout -b fix/crash-demarrage"],
+    "technologies": ["Git"],
+    "relatedTerms": ["commit", "merge", "pull-request"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Créer et basculer sur une nouvelle branche",
+        "code": "git checkout -b feature/ajout-favoris"
+      }
+    ],
+    "commonConfusions": ["Supprimer une branche ne supprime pas ses commits s'ils ont déjà été fusionnés (merge) ailleurs : ils restent accessibles dans l'historique."]
+  },
+  {
+    "id": "merge",
+    "name": "Merge",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "intermediate",
+    "shortDefinition": "L'opération qui combine les modifications de deux branches en une seule.",
+    "simpleExplanation": "Le merge réunit le travail fait sur une branche séparée avec la branche principale, en combinant automatiquement les changements quand c'est possible.",
+    "technicalExplanation": "Un merge combine l'historique de deux branches en créant un commit de fusion (merge commit) avec deux parents, ou en avançant simplement le pointeur de branche (fast-forward) si aucune divergence n'existe. Lorsque les mêmes lignes ont été modifiées différemment sur les deux branches, Git ne peut pas fusionner automatiquement et signale un conflit à résoudre manuellement.",
+    "analogy": "Fusionner deux versions modifiées d'un même document en une seule version finale, en demandant de l'aide humaine uniquement là où les modifications se contredisent.",
+    "whatFor": "Intégrer une fonctionnalité terminée dans la branche principale.",
+    "whereEncountered": "Fin de développement d'une fonctionnalité, acceptation d'une pull request.",
+    "examples": ["git merge feature/login", "Conflit de merge sur un fichier"],
+    "technologies": ["Git"],
+    "relatedTerms": ["branche", "rebase"],
+    "tags": ["git", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Fusionner une branche dans main",
+        "code": "git checkout main\ngit merge feature/login"
+      }
+    ],
+    "commonConfusions": ["Un conflit de merge n'est pas une erreur de Git : c'est une situation normale que Git ne peut pas résoudre seul et qui nécessite une décision humaine."]
+  },
+  {
+    "id": "pull-request",
+    "name": "Pull Request",
+    "acronym": "PR",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "intermediate",
+    "shortDefinition": "Une proposition de fusion de code, ouverte pour relecture et discussion avant intégration.",
+    "simpleExplanation": "Une pull request, c'est demander à ton équipe : « voici mon travail sur cette branche, pouvez-vous le relire avant que je l'intègre au projet principal ? »",
+    "technicalExplanation": "Une pull request (ou merge request sur GitLab) est un mécanisme, propre aux plateformes d'hébergement Git (GitHub, GitLab, Bitbucket) et non à Git lui-même, qui propose de fusionner une branche dans une autre. Elle sert de support à la revue de code (commentaires ligne par ligne), à l'exécution automatique de tests (CI) et à la discussion avant fusion effective.",
+    "analogy": "Un manuscrit soumis à un comité de relecture avant publication : les relecteurs commentent, demandent des changements, puis valident.",
+    "whatFor": "Faire relire du code par l'équipe avant de l'intégrer, déclencher des vérifications automatiques (tests, lint).",
+    "whereEncountered": "GitHub, GitLab, Bitbucket, tout flux de travail collaboratif basé sur Git.",
+    "examples": ["Ouvrir une PR depuis feature/login vers main", "Demander une revue de code"],
+    "technologies": ["GitHub", "GitLab", "Git"],
+    "relatedTerms": ["branche", "merge"],
+    "tags": ["git", "collaboration", "intermédiaire"],
+    "codeExamples": [],
+    "commonConfusions": ["Une pull request n'est pas une fonctionnalité de Git : c'est un outil propre à la plateforme d'hébergement (GitHub, GitLab...), absent de Git en ligne de commande."]
+  },
+  {
+    "id": "rebase",
+    "name": "Rebase",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "advanced",
+    "shortDefinition": "Une opération qui réapplique les commits d'une branche sur une autre base, réécrivant l'historique.",
+    "simpleExplanation": "Le rebase prend les modifications que tu as faites sur ta branche et les rejoue comme si tu les avais commencées à partir de la version la plus récente de la branche principale, ce qui donne un historique plus linéaire qu'un merge.",
+    "technicalExplanation": "Un rebase réécrit l'historique en recréant chaque commit de la branche source avec un nouveau commit parent, produisant de nouveaux hashes. Contrairement au merge, il ne crée pas de commit de fusion et garde un historique linéaire, mais réécrit l'identité des commits — ce qui le rend dangereux sur des branches déjà partagées et poussées (`git push --force` requis).",
+    "analogy": "Réécrire un roman en changeant son chapitre d'introduction : tout le reste doit être réajusté en conséquence.",
+    "whatFor": "Garder un historique de commits linéaire et propre avant de proposer une pull request.",
+    "whereEncountered": "Nettoyage d'historique avant fusion, mise à jour d'une branche de fonctionnalité avec la branche principale.",
+    "examples": ["git rebase main", "git rebase -i HEAD~3 (rebase interactif)"],
+    "technologies": ["Git"],
+    "relatedTerms": ["merge", "commit"],
+    "tags": ["git", "avancé"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Rebaser une branche sur main",
+        "code": "git checkout feature/login\ngit rebase main"
+      }
+    ],
+    "commonConfusions": ["Il ne faut jamais rebaser une branche déjà partagée avec d'autres personnes sans les prévenir : cela réécrit l'historique et désynchronise leurs copies locales."]
+  },
+  {
+    "id": "clone",
+    "name": "Clone",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "beginner",
+    "shortDefinition": "L'opération qui télécharge une copie complète d'un dépôt Git distant, historique inclus.",
+    "simpleExplanation": "Cloner un dépôt, c'est télécharger tout le projet sur ton ordinateur, avec l'intégralité de son historique de modifications, pour pouvoir y travailler localement.",
+    "technicalExplanation": "`git clone` télécharge l'intégralité des objets d'un dépôt distant (commits, arbres, blobs) vers une nouvelle copie locale, configure automatiquement une remote nommée `origin` pointant vers la source, et bascule sur la branche par défaut. Contrairement à un simple téléchargement de fichiers, l'historique complet est préservé.",
+    "analogy": "Emprunter une bibliothèque entière avec toutes ses archives, plutôt que de simplement copier le livre du dessus de la pile.",
+    "whatFor": "Récupérer un projet existant pour commencer à y contribuer.",
+    "whereEncountered": "Première étape de toute contribution à un projet hébergé sur Git.",
+    "examples": ["git clone https://github.com/utilisateur/projet.git"],
+    "technologies": ["Git", "GitHub"],
+    "relatedTerms": ["commit"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Cloner un dépôt",
+        "code": "git clone https://github.com/utilisateur/projet.git\ncd projet"
+      }
+    ],
+    "commonConfusions": ["Cloner n'est pas la même chose que forker : le fork crée une copie du dépôt sur ton propre compte GitHub, tandis que le clone télécharge simplement une copie locale."]
+  },
+  {
+    "id": "depot",
+    "name": "Dépôt",
+    "acronym": "Repository",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "beginner",
+    "shortDefinition": "L'espace qui contient l'intégralité des fichiers d'un projet et leur historique complet de modifications.",
+    "simpleExplanation": "Un dépôt (repository ou « repo »), c'est le dossier d'un projet suivi par Git, avec tous ses fichiers actuels et tout l'historique de chaque modification jamais faite.",
+    "technicalExplanation": "Un dépôt Git est une structure de données (`.git/`) qui stocke l'ensemble des objets (commits, arbres, blobs) représentant l'historique complet d'un projet, ainsi que ses références (branches, tags). Il peut exister localement sur une machine et/ou être hébergé à distance (GitHub, GitLab).",
+    "analogy": "Une bibliothèque contenant toutes les éditions successives d'un livre, pas seulement la dernière version.",
+    "whatFor": "Conserver l'historique complet et collaboratif d'un projet de code.",
+    "whereEncountered": "Chaque projet versionné avec Git, sur GitHub/GitLab ou en local.",
+    "examples": ["Un dépôt GitHub", "Le dossier .git d'un projet"],
+    "technologies": ["Git", "GitHub", "GitLab"],
+    "relatedTerms": ["commit", "remote"],
+    "tags": ["git", "bases"],
+    "codeExamples": [],
+    "commonConfusions": ["Un dépôt n'est pas juste « le code actuel » : c'est aussi tout son historique, ce qui permet de revenir à n'importe quelle version passée."]
+  },
+  {
+    "id": "remote",
+    "name": "Remote",
+    "acronym": "Dépôt distant",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "beginner",
+    "shortDefinition": "Une référence vers une version d'un dépôt hébergée ailleurs, généralement sur une plateforme comme GitHub.",
+    "simpleExplanation": "Un remote est l'adresse d'une copie du dépôt hébergée ailleurs (souvent sur GitHub), qui permet d'envoyer (push) ou de récupérer (pull) des modifications entre ta machine et cette copie distante.",
+    "technicalExplanation": "Un remote est un alias configuré (par défaut `origin`) pointant vers l'URL d'un dépôt distant, utilisé par les commandes `git push`, `git pull` et `git fetch` pour synchroniser l'historique local avec cette copie distante. Un même dépôt local peut avoir plusieurs remotes configurés.",
+    "analogy": "L'adresse d'une agence bancaire distante avec laquelle ta banque locale synchronise régulièrement les comptes.",
+    "whatFor": "Synchroniser un dépôt local avec sa copie hébergée en ligne, collaborer avec d'autres personnes.",
+    "whereEncountered": "Configuration initiale de tout dépôt Git connecté à GitHub/GitLab.",
+    "examples": ["git remote add origin https://github.com/...", "git remote -v"],
+    "technologies": ["Git", "GitHub"],
+    "relatedTerms": ["origin", "push", "pull"],
+    "tags": ["git", "collaboration", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Ajouter et vérifier un remote",
+        "code": "git remote add origin https://github.com/utilisateur/projet.git\ngit remote -v"
+      }
+    ],
+    "commonConfusions": ["Un remote n'est qu'un alias local vers une URL : le supprimer (`git remote remove origin`) ne supprime rien côté serveur, seulement la référence locale."]
+  },
+  {
+    "id": "origin",
+    "name": "Origin",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "beginner",
+    "shortDefinition": "Le nom conventionnel donné par défaut au remote principal d'un dépôt cloné.",
+    "simpleExplanation": "« origin », c'est simplement le petit surnom que Git donne automatiquement au dépôt distant depuis lequel tu as cloné ton projet, pour pouvoir facilement y faire référence ensuite.",
+    "technicalExplanation": "`origin` est le nom par défaut attribué par `git clone` au remote correspondant à la source du clonage. Ce n'est qu'une convention, pas une valeur imposée par Git : on peut la renommer ou en ajouter d'autres (par exemple `upstream` pour le dépôt original d'un projet forké).",
+    "analogy": "Le surnom « maison mère » donné par défaut à l'agence dont ta succursale locale est issue.",
+    "whatFor": "Désigner facilement le remote principal sans avoir à retaper son URL complète.",
+    "whereEncountered": "`git push origin main`, `git pull origin main`.",
+    "examples": ["git push origin main", "git fetch origin"],
+    "technologies": ["Git"],
+    "relatedTerms": ["remote", "push", "pull"],
+    "tags": ["git", "bases"],
+    "codeExamples": [],
+    "commonConfusions": ["« origin » n'a rien d'obligatoire ni de spécial pour Git : c'est juste le nom par défaut, on peut très bien renommer ou utiliser un autre nom de remote."]
+  },
+  {
+    "id": "push",
+    "name": "Push",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "beginner",
+    "shortDefinition": "L'opération qui envoie les commits locaux vers un dépôt distant.",
+    "simpleExplanation": "Pousser (push), c'est envoyer tes commits enregistrés localement vers le dépôt distant (par exemple sur GitHub), pour que les autres puissent les voir et les récupérer.",
+    "technicalExplanation": "`git push` transfère les commits présents localement mais absents du remote vers celui-ci, en mettant à jour la référence de branche distante correspondante. Git refuse le push si l'historique distant a divergé (nouveaux commits distants absents en local), sauf usage explicite de `--force`.",
+    "analogy": "Envoyer par la poste les documents que tu as préparés chez toi vers le siège central.",
+    "whatFor": "Partager ses modifications locales avec le reste de l'équipe via le dépôt distant.",
+    "whereEncountered": "Fin de chaque session de travail avec des commits à partager.",
+    "examples": ["git push origin main", "git push --force (dangereux)"],
+    "technologies": ["Git"],
+    "relatedTerms": ["pull", "commit", "remote"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Pousser une branche vers le remote",
+        "code": "git push origin feature/login"
+      }
+    ],
+    "commonConfusions": ["`git push --force` écrase l'historique distant sans prévenir : à éviter sur une branche partagée, sous peine d'effacer le travail d'autres personnes."]
+  },
+  {
+    "id": "pull",
+    "name": "Pull",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "beginner",
+    "shortDefinition": "L'opération qui récupère les commits d'un dépôt distant et les intègre dans la branche locale.",
+    "simpleExplanation": "Tirer (pull), c'est récupérer les nouveaux commits présents sur le dépôt distant et les intégrer directement dans ta branche locale, pour rester à jour avec le travail des autres.",
+    "technicalExplanation": "`git pull` combine deux opérations : `git fetch` (télécharger les nouveaux commits du remote sans les intégrer) puis `git merge` (ou `git rebase` selon la configuration) pour les intégrer dans la branche locale courante. C'est l'opération inverse symétrique de `push`.",
+    "analogy": "Aller chercher au bureau de poste les documents envoyés par le siège central et les classer directement dans ton propre dossier.",
+    "whatFor": "Récupérer et intégrer le travail des autres avant de continuer à développer.",
+    "whereEncountered": "Début de chaque session de travail sur un projet partagé.",
+    "examples": ["git pull origin main", "git pull --rebase"],
+    "technologies": ["Git"],
+    "relatedTerms": ["push", "remote", "merge"],
+    "tags": ["git", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Récupérer les derniers changements",
+        "code": "git pull origin main"
+      }
+    ],
+    "commonConfusions": ["`git pull` n'est pas identique à `git fetch` : `fetch` télécharge sans rien modifier localement, `pull` télécharge ET fusionne automatiquement dans ta branche courante."]
+  },
+  {
+    "id": "stash",
+    "name": "Stash",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "intermediate",
+    "shortDefinition": "Une mise de côté temporaire des modifications non commitées, pour retrouver un état de travail propre.",
+    "simpleExplanation": "Le stash range temporairement de côté tes modifications en cours (pas encore commitées), comme si tu rangeais ton bureau en vrac dans un tiroir, pour pouvoir travailler sur autre chose puis tout ressortir plus tard.",
+    "technicalExplanation": "`git stash` enregistre l'état des fichiers modifiés et indexés dans une pile locale, puis restaure l'arbre de travail à l'état du dernier commit, permettant de changer de contexte (branche, urgence) sans commiter un travail inachevé. `git stash pop` restaure les modifications mises de côté.",
+    "analogy": "Ranger rapidement tous les papiers en désordre de ton bureau dans un tiroir avant une réunion imprévue, pour tout ressortir tel quel après.",
+    "whatFor": "Mettre de côté un travail en cours sans le commiter, pour changer rapidement de contexte.",
+    "whereEncountered": "Besoin urgent de changer de branche sans commit prêt, correctif urgent à traiter en priorité.",
+    "examples": ["git stash", "git stash pop", "git stash list"],
+    "technologies": ["Git"],
+    "relatedTerms": ["branche", "commit"],
+    "tags": ["git", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Mettre de côté puis restaurer des modifications",
+        "code": "git stash\ngit checkout autre-branche\n# ... travail urgent ...\ngit checkout branche-initiale\ngit stash pop"
+      }
+    ],
+    "commonConfusions": ["Un stash n'est pas un commit : il n'apparaît pas dans l'historique normal et peut être perdu plus facilement si l'on n'y prête pas attention."]
+  },
+  {
+    "id": "fork",
+    "name": "Fork",
+    "category": "git",
+    "subcategory": "Collaboration",
+    "level": "beginner",
+    "shortDefinition": "Une copie complète d'un dépôt sur son propre compte, permettant d'y contribuer sans droits d'écriture directs.",
+    "simpleExplanation": "Forker un dépôt, c'est en créer une copie complète sur ton propre compte GitHub, pour pouvoir le modifier librement puis proposer tes changements au projet original via une pull request.",
+    "technicalExplanation": "Un fork est une copie serveur d'un dépôt, créée sur la plateforme d'hébergement (GitHub, GitLab), permettant à un contributeur sans droit d'écriture direct sur le dépôt original d'y apporter des modifications et de proposer une pull request vers celui-ci. C'est une fonctionnalité des plateformes, pas de Git lui-même.",
+    "analogy": "Photocopier entièrement un document officiel pour l'annoter librement chez toi, avant de proposer tes annotations à l'auteur original.",
+    "whatFor": "Contribuer à un projet open source sans avoir les droits d'écriture directs dessus.",
+    "whereEncountered": "Contribution à des projets open source sur GitHub.",
+    "examples": ["Forker un dépôt open source sur GitHub", "Proposer une pull request depuis son fork"],
+    "technologies": ["GitHub", "GitLab"],
+    "relatedTerms": ["clone", "pull-request"],
+    "tags": ["git", "collaboration", "bases"],
+    "codeExamples": [],
+    "commonConfusions": ["Un fork n'est pas une fonctionnalité de Git en ligne de commande : c'est un mécanisme propre aux plateformes d'hébergement (GitHub, GitLab), comme la pull request."]
+  },
+  {
+    "id": "head",
+    "name": "HEAD",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "intermediate",
+    "shortDefinition": "Un pointeur spécial indiquant le commit actuellement extrait (checked out) dans le dépôt local.",
+    "simpleExplanation": "HEAD, c'est « où tu te trouves actuellement » dans l'historique du projet : en général la pointe de la branche sur laquelle tu travailles.",
+    "technicalExplanation": "HEAD est une référence symbolique pointant généralement vers la branche actuellement extraite, elle-même pointant vers le dernier commit de cette branche. En mode « detached HEAD », HEAD pointe directement vers un commit précis plutôt que vers une branche, ce qui signifie que de nouveaux commits ne seront rattachés à aucune branche existante.",
+    "analogy": "Le marque-page dans un livre : il indique précisément où tu en es dans l'histoire (l'historique du projet).",
+    "whatFor": "Savoir sur quel commit/branche on travaille actuellement, naviguer dans l'historique.",
+    "whereEncountered": "Messages Git (« detached HEAD »), commandes comme `git checkout`, `git log HEAD~3`.",
+    "examples": ["git log HEAD~3", "HEAD détaché après git checkout d'un commit précis"],
+    "technologies": ["Git"],
+    "relatedTerms": ["commit", "branche"],
+    "tags": ["git", "intermédiaire"],
+    "codeExamples": [],
+    "commonConfusions": ["Un « detached HEAD » n'est pas une erreur en soi : c'est un état normal pour inspecter un ancien commit, mais tout nouveau commit créé dans cet état peut être perdu s'il n'est pas rattaché à une branche."]
+  },
+  {
+    "id": "tag",
+    "name": "Tag",
+    "category": "git",
+    "subcategory": "Versioning",
+    "level": "intermediate",
+    "shortDefinition": "Une référence fixe et nommée pointant vers un commit précis, souvent utilisée pour marquer une version.",
+    "simpleExplanation": "Un tag marque un commit précis avec une étiquette permanente, typiquement pour signaler « ceci est la version 1.0 » de façon durable, contrairement à une branche qui continue d'avancer.",
+    "technicalExplanation": "Un tag Git est une référence immuable pointant vers un commit spécifique, couramment utilisée pour marquer des versions publiées (`v1.0.0`) suivant le versionnage sémantique. Contrairement à une branche, un tag ne bouge pas automatiquement à chaque nouveau commit.",
+    "analogy": "Un signet permanent posé sur une page précise d'un livre, qui ne bouge jamais même si le livre continue d'être écrit après.",
+    "whatFor": "Marquer durablement des versions publiées d'un projet.",
+    "whereEncountered": "Releases GitHub, versionnage sémantique de bibliothèques publiées.",
+    "examples": ["git tag v1.0.0", "git push origin v1.0.0"],
+    "technologies": ["Git", "GitHub"],
+    "relatedTerms": ["commit"],
+    "tags": ["git", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Créer et pousser un tag de version",
+        "code": "git tag v1.0.0\ngit push origin v1.0.0"
+      }
+    ],
+    "commonConfusions": ["Un tag n'avance jamais automatiquement contrairement à une branche : il reste figé sur le commit où il a été créé, sauf suppression et recréation manuelle."]
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "git",
+    "subcategory": "Plateformes",
+    "level": "beginner",
+    "shortDefinition": "La plateforme d'hébergement de dépôts Git la plus utilisée au monde, propriété de Microsoft.",
+    "simpleExplanation": "GitHub est le site web le plus utilisé pour héberger des projets Git en ligne, collaborer via des pull requests, et découvrir des millions de projets open source.",
+    "technicalExplanation": "GitHub est une plateforme d'hébergement de dépôts Git ajoutant des fonctionnalités collaboratives (pull requests, issues, GitHub Actions pour le CI/CD, wikis) au-dessus de Git lui-même. Rachetée par Microsoft en 2018, elle héberge la plus grande communauté open source au monde.",
+    "analogy": "Le plus grand réseau social et la plus grande bibliothèque de projets de code au monde, réunis en une seule plateforme.",
+    "whatFor": "Héberger, partager et collaborer sur des projets versionnés avec Git.",
+    "whereEncountered": "La majorité des projets open source, portfolios de développeurs.",
+    "examples": ["github.com/flutter/flutter", "GitHub Actions"],
+    "technologies": ["Git", "GitHub Actions"],
+    "relatedTerms": ["depot", "pull-request", "gitlab"],
+    "tags": ["git", "plateformes", "bases"],
+    "codeExamples": [],
+    "commonConfusions": ["GitHub n'est pas Git : Git est l'outil de versionnage en ligne de commande, GitHub est un service d'hébergement web construit autour de lui (comme GitLab ou Bitbucket)."]
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab",
+    "category": "git",
+    "subcategory": "Plateformes",
+    "level": "beginner",
+    "shortDefinition": "Une plateforme d'hébergement Git alternative à GitHub, réputée pour ses fonctionnalités CI/CD intégrées et ses options auto-hébergées.",
+    "simpleExplanation": "GitLab fait globalement la même chose que GitHub (héberger des projets Git, permettre la collaboration), avec une forte réputation pour ses outils d'intégration continue intégrés et la possibilité de l'installer sur ses propres serveurs.",
+    "technicalExplanation": "GitLab est une plateforme d'hébergement Git offrant un cycle DevOps complet intégré (dépôts, CI/CD, registre de conteneurs, gestion de projet), disponible en version SaaS (gitlab.com) ou auto-hébergée (GitLab self-managed), très utilisée en entreprise pour ce dernier point.",
+    "analogy": "Un concurrent direct de GitHub, comparable à deux grandes chaînes de supermarchés proposant des services très similaires avec quelques spécialités différentes.",
+    "whatFor": "Héberger des dépôts Git avec une chaîne DevOps intégrée, notamment en environnement d'entreprise auto-hébergé.",
+    "whereEncountered": "Entreprises souhaitant héberger leur propre infrastructure Git, projets utilisant GitLab CI.",
+    "examples": ["gitlab.com", "GitLab CI/CD"],
+    "technologies": ["Git", "GitLab CI"],
+    "relatedTerms": ["github", "depot", "ci-cd"],
+    "tags": ["git", "plateformes", "bases"],
+    "codeExamples": [],
+    "commonConfusions": ["Choisir GitLab plutôt que GitHub n'est pas qu'une question de préférence esthétique : la possibilité d'auto-hébergement complet de GitLab en fait souvent un choix différent pour des raisons de conformité ou de souveraineté des données."]
+  }
+]

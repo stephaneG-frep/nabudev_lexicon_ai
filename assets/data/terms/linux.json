@@ -1,0 +1,224 @@
+[
+  {
+    "id": "terminal",
+    "name": "Terminal",
+    "category": "linux",
+    "subcategory": "Bases",
+    "level": "beginner",
+    "shortDefinition": "Une interface textuelle permettant de piloter l'ordinateur en tapant des commandes.",
+    "simpleExplanation": "Le terminal permet de donner des ordres à l'ordinateur en écrivant des lignes de texte, plutôt qu'en cliquant sur des icônes, ce qui est souvent plus rapide et plus puissant pour les tâches techniques.",
+    "technicalExplanation": "Un terminal (ou émulateur de terminal) est une interface qui permet à un utilisateur d'interagir avec un shell — l'interpréteur de commandes du système — en saisissant du texte. Il transmet les entrées clavier au shell et affiche sa sortie standard (stdout) et ses erreurs (stderr).",
+    "analogy": "Donner des instructions écrites précises à un assistant plutôt que de tout faire soi-même avec des gestes.",
+    "whatFor": "Exécuter des commandes système, automatiser des tâches, utiliser des outils de développement (Git, Flutter, npm...).",
+    "whereEncountered": "Développement logiciel, administration système, scripts d'automatisation.",
+    "examples": ["ls", "cd projet/", "flutter run"],
+    "technologies": ["Bash", "Zsh", "PowerShell"],
+    "relatedTerms": ["shell"],
+    "tags": ["linux", "outils", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Quelques commandes de base",
+        "code": "cd ~/projets\nls -la\nmkdir nouveau_dossier"
+      }
+    ],
+    "commonConfusions": ["Le terminal n'est pas le shell : le terminal est la fenêtre/interface, le shell est le programme qui interprète réellement les commandes tapées dedans."]
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "category": "linux",
+    "subcategory": "Bases",
+    "level": "beginner",
+    "shortDefinition": "Le programme qui interprète et exécute les commandes tapées dans un terminal.",
+    "simpleExplanation": "Le shell est le « traducteur » qui reçoit ce que tu tapes dans le terminal, comprend ce que tu veux faire, et demande au système d'exploitation de l'exécuter.",
+    "technicalExplanation": "Un shell est un interpréteur de commandes en ligne qui fournit également un langage de script (variables, boucles, conditions, pipes) permettant d'automatiser des tâches. Bash et Zsh sont les shells les plus courants sur Linux et macOS ; PowerShell est l'équivalent sur Windows.",
+    "analogy": "Un interprète qui comprend tes phrases (les commandes) et les traduit en actions concrètes que la machine peut exécuter.",
+    "whatFor": "Exécuter des commandes, écrire des scripts d'automatisation, enchaîner des programmes via des pipes.",
+    "whereEncountered": "Chaque terminal, scripts de build et de déploiement (CI/CD).",
+    "examples": ["bash", "zsh", "ls | grep .dart"],
+    "technologies": ["Bash", "Zsh", "Fish"],
+    "relatedTerms": ["terminal"],
+    "tags": ["linux", "outils", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Un pipe simple entre deux commandes",
+        "code": "cat fichier.log | grep \"erreur\""
+      }
+    ],
+    "commonConfusions": ["Changer de shell (bash vers zsh par exemple) ne change pas le système d'exploitation : ce sont deux interpréteurs différents pouvant tourner sur le même système."]
+  },
+  {
+    "id": "permission",
+    "name": "Permission",
+    "acronym": "chmod",
+    "category": "linux",
+    "subcategory": "Système de fichiers",
+    "level": "intermediate",
+    "shortDefinition": "Les droits d'accès (lecture, écriture, exécution) attribués à un fichier ou un dossier sous Linux.",
+    "simpleExplanation": "Chaque fichier sous Linux a des règles précisant qui peut le lire, le modifier ou l'exécuter : le propriétaire, son groupe, et tous les autres utilisateurs.",
+    "technicalExplanation": "Sous Linux, chaque fichier possède trois catégories de permissions (lecture `r`, écriture `w`, exécution `x`) appliquées à trois niveaux : le propriétaire, le groupe propriétaire, et les autres utilisateurs, souvent représentées sous forme octale (ex. 755). La commande `chmod` modifie ces permissions, et `chown` change le propriétaire.",
+    "analogy": "Un trousseau de clés différent selon qui tu es : le propriétaire d'un appartement, un colocataire, ou un visiteur n'ont pas accès aux mêmes pièces.",
+    "whatFor": "Protéger des fichiers sensibles, contrôler qui peut exécuter un script, sécuriser un serveur.",
+    "whereEncountered": "Administration système, scripts de déploiement, configuration de serveurs.",
+    "examples": ["chmod +x script.sh", "chmod 755 fichier", "ls -l"],
+    "technologies": ["Linux", "macOS"],
+    "relatedTerms": ["terminal"],
+    "tags": ["linux", "sécurité", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Rendre un script exécutable",
+        "code": "chmod +x deploiement.sh\n./deploiement.sh"
+      }
+    ],
+    "commonConfusions": ["`chmod 777` (tous les droits pour tout le monde) est presque toujours une mauvaise pratique de sécurité, souvent utilisée à tort comme solution rapide à un problème de permission."]
+  },
+  {
+    "id": "variable-environnement",
+    "name": "Variable d'environnement",
+    "category": "linux",
+    "subcategory": "Configuration",
+    "level": "intermediate",
+    "shortDefinition": "Une valeur définie au niveau du système d'exploitation, accessible par les programmes qui s'exécutent.",
+    "simpleExplanation": "Une variable d'environnement est une information (comme une clé API ou un chemin de dossier) stockée en dehors du code, que les programmes peuvent lire au démarrage, ce qui évite de coder ces valeurs en dur.",
+    "technicalExplanation": "Une variable d'environnement est une paire clé-valeur définie au niveau du shell ou du système d'exploitation, héritée par tout processus enfant lancé depuis ce contexte. Elle est couramment utilisée pour séparer la configuration du code (principe des « Twelve-Factor Apps »), notamment pour les secrets (clés API, mots de passe de base de données) qui ne doivent jamais être commités dans le code source.",
+    "analogy": "Une note collée sur le tableau de bord commun d'un bureau, que chaque employé qui y travaille peut consulter sans qu'elle soit écrite dans chaque document individuellement.",
+    "whatFor": "Configurer une application différemment selon l'environnement (développement, production) sans modifier le code, stocker des secrets hors du code source.",
+    "whereEncountered": "Déploiement d'applications, fichiers `.env`, pipelines CI/CD, conteneurs Docker.",
+    "examples": ["export API_KEY=abc123", "echo $HOME"],
+    "technologies": ["Linux", "Docker", "CI/CD"],
+    "relatedTerms": ["terminal"],
+    "tags": ["linux", "configuration", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Définir et lire une variable d'environnement",
+        "code": "export API_URL=\"https://api.exemple.com\"\necho $API_URL"
+      }
+    ],
+    "commonConfusions": ["Une variable d'environnement définie dans un terminal ne persiste pas après sa fermeture, sauf si elle est ajoutée à un fichier de configuration du shell (`.bashrc`, `.zshrc`)."]
+  },
+  {
+    "id": "processus",
+    "name": "Processus",
+    "category": "linux",
+    "subcategory": "Bases",
+    "level": "intermediate",
+    "shortDefinition": "Une instance d'un programme en cours d'exécution, avec sa propre mémoire et ses ressources.",
+    "simpleExplanation": "Un processus, c'est un programme actuellement en train de tourner sur l'ordinateur, avec sa propre portion de mémoire réservée. Tu peux avoir plusieurs processus du même programme (ex. plusieurs onglets de navigateur) qui tournent en même temps.",
+    "technicalExplanation": "Un processus est une instance en exécution d'un programme, possédant son propre espace d'adressage mémoire isolé, ses descripteurs de fichiers ouverts et un identifiant unique (PID). Le système d'exploitation ordonnance (scheduling) le temps processeur entre les différents processus actifs, et chaque processus peut lui-même créer des threads partageant sa mémoire.",
+    "analogy": "Un employé indépendant avec son propre bureau fermé : il ne peut pas directement accéder aux affaires d'un autre employé (processus) sans passer par un canal officiel.",
+    "whatFor": "Comprendre l'exécution concurrente de programmes, diagnostiquer des ralentissements ou des blocages système.",
+    "whereEncountered": "Gestionnaire de tâches, commande `ps` sous Linux, débogage de performance.",
+    "examples": ["ps aux", "kill -9 1234", "top"],
+    "technologies": ["Linux", "macOS", "Windows"],
+    "relatedTerms": ["terminal"],
+    "tags": ["linux", "bases", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Lister et arrêter un processus",
+        "code": "ps aux | grep flutter\nkill -9 1234"
+      }
+    ],
+    "commonConfusions": ["Un processus n'est pas la même chose qu'un thread : plusieurs threads d'un même processus partagent sa mémoire, alors que deux processus distincts ont des mémoires totalement isolées."]
+  },
+  {
+    "id": "daemon",
+    "name": "Daemon",
+    "category": "linux",
+    "subcategory": "Système",
+    "level": "intermediate",
+    "shortDefinition": "Un processus qui s'exécute en arrière-plan de façon continue, sans interface ni interaction directe avec un utilisateur.",
+    "simpleExplanation": "Un daemon est un programme qui tourne discrètement en arrière-plan sur un système, tout le temps, sans fenêtre ni interaction directe, en attendant de réagir à des événements précis.",
+    "technicalExplanation": "Un daemon est un processus détaché de tout terminal de contrôle, démarré généralement au boot du système et géré par un superviseur (systemd sous Linux), qui s'exécute en continu pour fournir un service (serveur web, base de données, planificateur de tâches) sans interaction utilisateur directe.",
+    "analogy": "Un employé de sécurité qui travaille discrètement en coulisses 24h/24, sans jamais interagir directement avec les clients.",
+    "whatFor": "Faire tourner des services en continu en arrière-plan (serveurs, tâches planifiées).",
+    "whereEncountered": "Serveurs web, bases de données, `systemd` sous Linux, processus en arrière-plan.",
+    "examples": ["nginx (serveur web)", "sshd (serveur SSH)"],
+    "technologies": ["Linux", "systemd"],
+    "relatedTerms": ["processus", "service-systeme"],
+    "tags": ["linux", "intermédiaire"],
+    "codeExamples": [],
+    "commonConfusions": ["Un daemon n'est pas forcément malveillant malgré la sonorité proche de « demon » : c'est un terme technique neutre désignant simplement un processus d'arrière-plan légitime."]
+  },
+  {
+    "id": "service-systeme",
+    "name": "Service",
+    "category": "linux",
+    "subcategory": "Système",
+    "level": "intermediate",
+    "shortDefinition": "Un programme géré par le système d'exploitation pour démarrer, arrêter et surveiller un daemon de façon standardisée.",
+    "simpleExplanation": "Un service, c'est la façon dont le système d'exploitation gère proprement un daemon : le démarrer automatiquement au boot, le relancer s'il plante, le stopper proprement.",
+    "technicalExplanation": "Un service système est une unité gérée par un superviseur de processus (systemd sous Linux) qui définit comment démarrer, arrêter, redémarrer automatiquement et surveiller un daemon, avec gestion des dépendances entre services (démarrer la base de données avant l'application qui en dépend, par exemple).",
+    "analogy": "Le règlement qui encadre le travail d'un employé permanent (le daemon) : ses horaires, que faire s'il tombe malade (redémarrage automatique), de qui il dépend pour commencer sa tâche.",
+    "whatFor": "Gérer de façon fiable et automatisée le cycle de vie des processus d'arrière-plan d'un serveur.",
+    "whereEncountered": "Administration de serveurs Linux, déploiement d'applications backend.",
+    "examples": ["systemctl start nginx", "systemctl enable mon-app"],
+    "technologies": ["systemd", "Linux"],
+    "relatedTerms": ["daemon", "processus"],
+    "tags": ["linux", "intermédiaire"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Gérer un service avec systemd",
+        "code": "sudo systemctl start mon-service\nsudo systemctl enable mon-service"
+      }
+    ],
+    "commonConfusions": ["« Service » a un double sens en informatique : ici il s'agit du service système (systemd), à ne pas confondre avec un « service » au sens architecture logicielle (une classe encapsulant une logique métier)."]
+  },
+  {
+    "id": "sudo",
+    "name": "sudo",
+    "acronym": "Superuser Do",
+    "category": "linux",
+    "subcategory": "Système de fichiers",
+    "level": "beginner",
+    "shortDefinition": "La commande qui permet d'exécuter une action avec les privilèges d'administrateur (superutilisateur).",
+    "simpleExplanation": "`sudo` te permet d'exécuter une commande avec les pleins pouvoirs d'administrateur, nécessaire pour des actions sensibles comme installer un logiciel système ou modifier des fichiers protégés.",
+    "technicalExplanation": "`sudo` (superuser do) exécute une commande unique avec les privilèges d'un autre utilisateur (par défaut root), après authentification, en s'appuyant sur une configuration fine des droits (`/etc/sudoers`) plutôt que de rester connecté en permanence en tant que root, ce qui réduit la surface de risque en cas d'erreur.",
+    "analogy": "Emprunter temporairement le trousseau de clés maître du gardien de l'immeuble pour une seule tâche précise, plutôt que de le garder en permanence sur soi.",
+    "whatFor": "Exécuter ponctuellement des commandes nécessitant des droits d'administrateur, sans rester connecté en root en permanence.",
+    "whereEncountered": "Installation de logiciels système, modification de fichiers de configuration protégés.",
+    "examples": ["sudo apt install docker", "sudo systemctl restart nginx"],
+    "technologies": ["Linux", "macOS"],
+    "relatedTerms": ["permission", "gestionnaire-paquets"],
+    "tags": ["linux", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Installer un paquet avec sudo",
+        "code": "sudo apt update\nsudo apt install docker.io"
+      }
+    ],
+    "commonConfusions": ["Utiliser `sudo` par réflexe dès qu'une commande échoue n'est pas une bonne pratique : cela peut masquer un vrai problème de permission mal configuré plutôt que de le résoudre correctement."]
+  },
+  {
+    "id": "gestionnaire-paquets",
+    "name": "Gestionnaire de paquets",
+    "acronym": "Package manager",
+    "category": "linux",
+    "subcategory": "Outils système",
+    "level": "beginner",
+    "shortDefinition": "Un outil qui installe, met à jour et supprime des logiciels système, en gérant automatiquement leurs dépendances.",
+    "simpleExplanation": "Un gestionnaire de paquets installe des logiciels sur ton système en une seule commande, en téléchargeant automatiquement tout ce dont ce logiciel a besoin pour fonctionner (ses dépendances).",
+    "technicalExplanation": "Un gestionnaire de paquets système télécharge, installe, met à jour et désinstalle des logiciels depuis des dépôts centralisés, en résolvant automatiquement l'arbre de leurs dépendances système. Chaque distribution ou plateforme a le sien : `apt` (Debian/Ubuntu), `brew` (macOS), `winget` (Windows).",
+    "analogy": "Un livreur qui, en plus du meuble commandé, apporte automatiquement toutes les pièces et outils nécessaires à son montage.",
+    "whatFor": "Installer et maintenir à jour des logiciels système sans gérer manuellement leurs dépendances.",
+    "whereEncountered": "Installation d'outils de développement (Git, Docker), configuration d'un nouvel ordinateur.",
+    "examples": ["apt install git", "brew install flutter"],
+    "technologies": ["apt", "Homebrew", "winget"],
+    "relatedTerms": ["dependency", "sudo"],
+    "tags": ["linux", "outils", "bases"],
+    "codeExamples": [
+      {
+        "language": "bash",
+        "caption": "Installer un paquet sous Ubuntu/Debian",
+        "code": "sudo apt update\nsudo apt install git"
+      }
+    ],
+    "commonConfusions": ["Un gestionnaire de paquets système (apt, brew) n'est pas la même chose qu'un gestionnaire de paquets de langage (npm pour JavaScript, pub pour Dart) : ils gèrent des dépendances à des niveaux différents."]
+  }
+]
