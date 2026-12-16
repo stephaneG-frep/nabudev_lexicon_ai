@@ -5,6 +5,8 @@ import '../../core/providers/repository_providers.dart';
 import '../../core/utils/question_matcher.dart';
 import '../../data/ai/ai_provider.dart';
 import '../../data/models/dev_term.dart';
+import '../widgets/ai_consent.dart';
+import '../widgets/markdown_text.dart';
 import 'comparator_screen.dart';
 import 'quiz_screen.dart';
 import 'term_detail_screen.dart';
@@ -98,6 +100,25 @@ class _NabuChatScreenState extends ConsumerState<NabuChatScreen> {
       return;
     }
 
+    if (ai.isAvailable && !await confirmAiSend(context, ref)) {
+      if (!mounted) return;
+      setState(() {
+        _messages.add(
+          match.terms.isNotEmpty
+              ? _localAnswer(match.terms)
+              : _ChatMessage(
+                  role: _Role.assistant,
+                  text:
+                      "Question non envoyée à l'IA, et je n'ai rien trouvé "
+                      'dans le lexique local pour ça.',
+                ),
+        );
+        _loading = false;
+      });
+      _scrollToBottom();
+      return;
+    }
+
     _ChatMessage reply;
     try {
       final context = match.terms
@@ -138,7 +159,7 @@ class _NabuChatScreenState extends ConsumerState<NabuChatScreen> {
       return _ChatMessage(
         role: _Role.assistant,
         text:
-            '🗂️ Dans le lexique local — ${term.name}\n\n'
+            '🗂️ Dans le lexique local — **${term.name}**\n\n'
             '${term.shortDefinition}\n\n${term.simpleExplanation}',
         term: term,
         relatedTerms: ref.read(termRepositoryProvider).relatedOf(term),
@@ -148,7 +169,7 @@ class _NabuChatScreenState extends ConsumerState<NabuChatScreen> {
       role: _Role.assistant,
       text: [
         '🗂️ Dans le lexique local',
-        for (final term in terms) '${term.name} : ${term.shortDefinition}',
+        for (final term in terms) '**${term.name}** : ${term.shortDefinition}',
       ].join('\n\n'),
       relatedTerms: terms,
     );
@@ -413,7 +434,8 @@ class _MessageBubble extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(message.text),
+            // Le texte de l'utilisateur reste affiché tel qu'il l'a saisi.
+            if (isUser) Text(message.text) else MarkdownText(message.text),
             if (message.relatedTerms.isNotEmpty) ...[
               const SizedBox(height: 10),
               Wrap(

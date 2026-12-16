@@ -39,7 +39,7 @@ class OpenAICompatibleAIProvider extends AIProvider {
       headers: {'authorization': 'Bearer $_apiKey'},
       body: {
         'model': _model,
-        'max_tokens': 600,
+        'max_tokens': kAiMaxTokens,
         'messages': [
           {'role': 'user', 'content': prompt},
         ],
@@ -49,9 +49,11 @@ class OpenAICompatibleAIProvider extends AIProvider {
     if (choices == null || choices.isEmpty) {
       throw const AIRequestException('Réponse IA vide.');
     }
-    final message =
-        (choices.first as Map<String, dynamic>)['message']
-            as Map<String, dynamic>?;
-    return message?['content'] as String? ?? '';
+    final choice = choices.first as Map<String, dynamic>;
+    final message = choice['message'] as Map<String, dynamic>?;
+    return markIfTruncated(
+      message?['content'] as String? ?? '',
+      truncated: choice['finish_reason'] == 'length',
+    );
   }
 }

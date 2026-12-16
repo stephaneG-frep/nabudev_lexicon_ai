@@ -53,6 +53,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 ),
                 child: SegmentedButton<ThemeMode>(
                   showSelectedIcon: false,
+                  expandedInsets: EdgeInsets.zero,
                   style: const ButtonStyle(
                     visualDensity: VisualDensity.compact,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -60,18 +61,15 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   segments: const [
                     ButtonSegment(
                       value: ThemeMode.system,
-                      label: Text('Système'),
-                      icon: Icon(Icons.brightness_auto, size: 18),
+                      label: _ThemeLabel('Système'),
                     ),
                     ButtonSegment(
                       value: ThemeMode.light,
-                      label: Text('Clair'),
-                      icon: Icon(Icons.light_mode, size: 18),
+                      label: _ThemeLabel('Clair'),
                     ),
                     ButtonSegment(
                       value: ThemeMode.dark,
-                      label: Text('Sombre'),
-                      icon: Icon(Icons.dark_mode, size: 18),
+                      label: _ThemeLabel('Sombre'),
                     ),
                   ],
                   selected: {mode},
@@ -167,7 +165,9 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                             ),
                           ),
                           const SizedBox(height: 12),
-                          Row(
+                          Wrap(
+                            spacing: 12,
+                            runSpacing: 8,
                             children: [
                               FilledButton(
                                 onPressed: () async {
@@ -186,7 +186,6 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                                 },
                                 child: const Text('Enregistrer'),
                               ),
-                              const SizedBox(width: 12),
                               TextButton(
                                 onPressed: !hasKey
                                     ? null
@@ -214,6 +213,20 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 24),
+          Text('Confidentialité', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: const Text("Redemander avant d'envoyer un texte à l'IA"),
+              subtitle: const Text(
+                'Annule les choix « Ne plus me demander » enregistrés.',
+              ),
+              enabled: ref.watch(aiConsentProvider).value?.isNotEmpty ?? false,
+              onTap: () => ref.read(aiConsentProvider.notifier).reset(),
             ),
           ),
           const SizedBox(height: 24),
@@ -250,4 +263,18 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
       ),
     );
   }
+}
+
+/// Libellé toujours sur une ligne : il rétrécit si la police du téléphone est
+/// trop grande, au lieu de couper le mot.
+class _ThemeLabel extends StatelessWidget {
+  const _ThemeLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Text(text, maxLines: 1, softWrap: false),
+  );
 }

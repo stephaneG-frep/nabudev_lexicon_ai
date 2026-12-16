@@ -6,6 +6,7 @@ import '../../core/providers/repository_providers.dart';
 import '../../core/providers/user_data_providers.dart';
 import '../../data/ai/ai_provider.dart';
 import '../../data/models/dev_term.dart';
+import '../widgets/markdown_text.dart';
 
 class TermDetailScreen extends ConsumerStatefulWidget {
   const TermDetailScreen({super.key, required this.termId});
@@ -265,7 +266,7 @@ class _TermDetailScreenState extends ConsumerState<TermDetailScreen> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(_aiAnswer!),
+                child: MarkdownText(_aiAnswer!),
               ),
             ),
           ],

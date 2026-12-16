@@ -48,13 +48,15 @@ class GeminiAIProvider extends AIProvider {
     if (candidates == null || candidates.isEmpty) {
       throw const AIRequestException('Réponse IA vide.');
     }
-    final content =
-        (candidates.first as Map<String, dynamic>)['content']
-            as Map<String, dynamic>?;
+    final candidate = candidates.first as Map<String, dynamic>;
+    final content = candidate['content'] as Map<String, dynamic>?;
     final parts = content?['parts'] as List?;
     if (parts == null || parts.isEmpty) {
       throw const AIRequestException('Réponse IA vide.');
     }
-    return (parts.first as Map<String, dynamic>)['text'] as String? ?? '';
+    return markIfTruncated(
+      (parts.first as Map<String, dynamic>)['text'] as String? ?? '',
+      truncated: candidate['finishReason'] == 'MAX_TOKENS',
+    );
   }
 }

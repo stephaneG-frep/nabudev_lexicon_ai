@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/providers/repository_providers.dart';
 import '../../data/ai/ai_provider.dart';
 import '../../data/models/dev_term.dart';
+import '../widgets/markdown_text.dart';
 import '../widgets/term_picker_sheet.dart';
 
 const List<(String, String)> kSuggestedComparisons = [
@@ -165,7 +166,7 @@ class _ComparatorScreenState extends ConsumerState<ComparatorScreen> {
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(_aiAnswer!),
+                  child: MarkdownText(_aiAnswer!),
                 ),
               ),
             ],

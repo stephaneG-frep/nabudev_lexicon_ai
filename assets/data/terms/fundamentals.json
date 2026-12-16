@@ -317,16 +317,16 @@
     "level": "intermediate",
     "shortDefinition": "Un programme qui lit et exécute le code source instruction par instruction, sans le traduire entièrement au préalable.",
     "simpleExplanation": "Un interpréteur lit ton code ligne par ligne et l'exécute directement au fur et à mesure, comme un traducteur simultané qui traduit une conversation en direct sans préparer sa traduction à l'avance.",
-    "technicalExplanation": "Un interpréteur analyse et exécute le code source (ou un bytecode intermédiaire) instruction par instruction au moment de l'exécution, sans phase de compilation préalable complète. Cela facilite l'exécution immédiate et le développement itératif (comme le hot reload), au prix généralement d'une exécution plus lente qu'un code entièrement compilé en amont.",
+    "technicalExplanation": "Un interpréteur analyse et exécute le code source (ou un bytecode intermédiaire) instruction par instruction au moment de l'exécution, sans phase de compilation préalable complète. Cela facilite l'exécution immédiate et le développement itératif (comme le mode interactif de Python), au prix généralement d'une exécution plus lente qu'un code entièrement compilé en amont.",
     "analogy": "Un traducteur simultané qui traduit une conversation en direct, phrase par phrase, sans préparer sa traduction à l'avance.",
     "whatFor": "Exécuter du code immédiatement sans étape de compilation séparée, permettre des cycles de développement rapides.",
-    "whereEncountered": "Dart VM en mode debug (hot reload), interpréteur Python, interpréteur JavaScript des navigateurs.",
-    "examples": ["python script.py", "Dart VM en mode JIT"],
-    "technologies": ["Python", "Dart VM", "Node.js"],
+    "whereEncountered": "Interpréteur Python, shells comme Bash, moteurs JavaScript des navigateurs (qui combinent interprétation et compilation JIT).",
+    "examples": ["python script.py", "bash script.sh"],
+    "technologies": ["Python", "Bash", "Node.js"],
     "relatedTerms": ["compiler", "runtime"],
     "tags": ["exécution", "intermédiaire"],
     "codeExamples": [],
-    "commonConfusions": ["Beaucoup de langages « interprétés » comme Python ou Dart utilisent en réalité un bytecode compilé en interne puis interprété (ou compilé JIT) : la frontière entre compilé et interprété est souvent floue en pratique."]
+    "commonConfusions": ["Beaucoup de langages dits « interprétés », comme Python, sont en réalité compilés en bytecode, puis interprétés : la frontière est souvent floue en pratique. Dart, lui, n'est pas interprété : il est compilé à la volée (JIT) pendant le développement et à l'avance (AOT) en production."]
   },
   {
     "id": "dependency",

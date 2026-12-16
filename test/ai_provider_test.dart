@@ -90,6 +90,32 @@ void main() {
     });
   }
 
+  test('an answer cut by the length limit says so', () async {
+    final cut = {
+      'anthropic': {..._answers['anthropic']!, 'stop_reason': 'max_tokens'},
+      'gemini': {
+        'candidates': [
+          {...(_answers['gemini']!['candidates']! as List).first as Map, 'finishReason': 'MAX_TOKENS'},
+        ],
+      },
+      'openai': {
+        'choices': [
+          {...(_answers['openai']!['choices']! as List).first as Map, 'finish_reason': 'length'},
+        ],
+      },
+    };
+    for (final name in cut.keys) {
+      final client = MockClient(
+        (_) async => http.Response.bytes(utf8.encode(json.encode(cut[name])), 200),
+      );
+      expect(
+        await _providers(client)[name]!.generate('question'),
+        allOf(startsWith('Réponse é'), contains('Réponse coupée')),
+        reason: name,
+      );
+    }
+  });
+
   test('a request without answer times out', () async {
     final client = MockClient((_) => Completer<http.Response>().future);
     await expectLater(
