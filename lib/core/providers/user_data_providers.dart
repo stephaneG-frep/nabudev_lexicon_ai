@@ -174,3 +174,26 @@ class OnboardingNotifier extends AsyncNotifier<bool> {
 final onboardingDoneProvider = AsyncNotifierProvider<OnboardingNotifier, bool>(
   OnboardingNotifier.new,
 );
+
+// --- Accord d'envoi à l'IA -------------------------------------------------
+
+class AiConsentNotifier extends AsyncNotifier<Set<String>> {
+  @override
+  Future<Set<String>> build() {
+    return ref.read(userDataRepositoryProvider).getAiConsents();
+  }
+
+  Future<void> accept(String provider) =>
+      _save({...?state.value, provider});
+
+  Future<void> reset() => _save({});
+
+  Future<void> _save(Set<String> providers) async {
+    await ref.read(userDataRepositoryProvider).saveAiConsents(providers);
+    state = AsyncData(providers);
+  }
+}
+
+final aiConsentProvider = AsyncNotifierProvider<AiConsentNotifier, Set<String>>(
+  AiConsentNotifier.new,
+);

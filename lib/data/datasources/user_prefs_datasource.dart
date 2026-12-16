@@ -16,6 +16,7 @@ class UserPrefsDataSource {
   static const _kThemeMode = 'theme_mode';
   static const _kOnboardingDone = 'onboarding_done';
   static const _kSelectedAiProvider = 'selected_ai_provider';
+  static const _kAiConsents = 'ai_consents';
 
   Future<SharedPreferences> get _prefs async => SharedPreferences.getInstance();
 
@@ -119,6 +120,18 @@ class UserPrefsDataSource {
   Future<void> setOnboardingDone(bool done) async {
     final prefs = await _prefs;
     await prefs.setBool(_kOnboardingDone, done);
+  }
+
+  /// Fournisseurs IA auxquels l'utilisateur accepte d'envoyer ses textes
+  /// sans confirmation.
+  Future<Set<String>> getAiConsents() async {
+    final prefs = await _prefs;
+    return (prefs.getStringList(_kAiConsents) ?? const []).toSet();
+  }
+
+  Future<void> saveAiConsents(Set<String> providers) async {
+    final prefs = await _prefs;
+    await prefs.setStringList(_kAiConsents, providers.toList());
   }
 
   Future<String?> getSelectedAiProvider() async {

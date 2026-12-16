@@ -32,7 +32,7 @@ class AnthropicAIProvider extends AIProvider {
       headers: {'x-api-key': _apiKey, 'anthropic-version': _anthropicVersion},
       body: {
         'model': _model,
-        'max_tokens': 600,
+        'max_tokens': kAiMaxTokens,
         'messages': [
           {'role': 'user', 'content': prompt},
         ],
@@ -42,6 +42,9 @@ class AnthropicAIProvider extends AIProvider {
     if (content == null || content.isEmpty) {
       throw const AIRequestException('Réponse IA vide.');
     }
-    return (content.first as Map<String, dynamic>)['text'] as String? ?? '';
+    return markIfTruncated(
+      (content.first as Map<String, dynamic>)['text'] as String? ?? '',
+      truncated: decoded['stop_reason'] == 'max_tokens',
+    );
   }
 }

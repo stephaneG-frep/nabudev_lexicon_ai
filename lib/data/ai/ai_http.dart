@@ -8,6 +8,15 @@ import 'ai_provider.dart';
 /// Délai maximal d'attente d'une réponse IA complète.
 const kAiRequestTimeout = Duration(seconds: 60);
 
+/// Longueur maximale demandée pour une réponse, en tokens.
+const kAiMaxTokens = 1500;
+
+/// Signale à la fin de [text] que le fournisseur a interrompu sa réponse
+/// faute de place, pour qu'elle ne passe pas pour complète.
+String markIfTruncated(String text, {required bool truncated}) => truncated
+    ? '$text\n\n*Réponse coupée : longueur maximale atteinte.*'
+    : text;
+
 /// Envoie [body] en JSON et retourne la réponse décodée. Partagé par toutes
 /// les implémentations [AIProvider] basées sur HTTP/JSON.
 ///

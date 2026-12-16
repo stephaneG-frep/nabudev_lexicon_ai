@@ -6,6 +6,7 @@ import 'package:nabudev_lexicon_ai/data/ai/ai_provider.dart';
 import 'package:nabudev_lexicon_ai/data/ai/null_ai_provider.dart';
 import 'package:nabudev_lexicon_ai/data/repositories/term_repository.dart';
 import 'package:nabudev_lexicon_ai/presentation/screens/nabu_chat_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class _FakeAi extends AIProvider {
   final prompts = <String>[];
@@ -28,8 +29,9 @@ void main() {
 
   final repo = TermRepository();
   setUpAll(repo.load);
+  setUp(() => SharedPreferences.setMockInitialValues({'ai_consents': ['Test']}));
 
-  Future<void> ask(WidgetTester tester, AIProvider ai, String question) async {
+  Future<void> ask(WidgetTester tester, AIProvider ai, String question, {bool settle = true}) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -41,7 +43,13 @@ void main() {
     );
     await tester.enterText(find.byType(TextField), question);
     await tester.tap(find.byIcon(Icons.send));
-    await tester.pumpAndSettle();
+    if (settle) {
+      await tester.pumpAndSettle();
+    } else {
+      // Pendant la demande d'accord, la barre de chargement tourne sans fin.
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+    }
   }
 
   testWidgets('a definition is answered locally, without calling the AI', (tester) async {
@@ -68,6 +76,24 @@ void main() {
   testWidgets('without AI, a broader question falls back to the lexicon', (tester) async {
     await ask(tester, const NullAIProvider(), 'Comment centrer une div en CSS ?');
     expect(find.textContaining(repo.byId('css')!.shortDefinition), findsOneWidget);
+  });
+
+  testWidgets('asks before sending a question, and respects a refusal', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final ai = _FakeAi();
+    await ask(tester, ai, 'Comment centrer une div en CSS ?', settle: false);
+    expect(find.text('Envoyer à Test ?'), findsOneWidget);
+    expect(ai.prompts, isEmpty);
+    await tester.tap(find.text('Ne pas envoyer'));
+    await tester.pumpAndSettle();
+    expect(ai.prompts, isEmpty);
+    expect(find.textContaining(repo.byId('css')!.shortDefinition), findsOneWidget);
+  });
+
+  testWidgets('answers are rendered as Markdown', (tester) async {
+    await ask(tester, const NullAIProvider(), "c'est quoi Docker ?");
+    expect(find.textContaining('**'), findsNothing);
+    expect(find.textContaining('lexique local — Docker'), findsOneWidget);
   });
 
   testWidgets('without AI, an unknown subject is admitted as such', (tester) async {

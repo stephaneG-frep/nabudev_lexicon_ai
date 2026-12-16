@@ -5,6 +5,8 @@ import '../../core/providers/repository_providers.dart';
 import '../../core/utils/term_detector.dart';
 import '../../data/ai/ai_provider.dart';
 import '../../data/models/dev_term.dart';
+import '../widgets/ai_consent.dart';
+import '../widgets/markdown_text.dart';
 import 'term_detail_screen.dart';
 
 class DecoderScreen extends ConsumerStatefulWidget {
@@ -32,6 +34,15 @@ class _DecoderScreenState extends ConsumerState<DecoderScreen> {
     });
 
     final ai = ref.read(aiProviderProvider);
+    if (ai.isAvailable && !await confirmAiSend(context, ref)) {
+      if (!mounted) return;
+      setState(
+        () => _aiError =
+            "Texte non envoyé à l'IA. Les termes détectés restent disponibles.",
+      );
+      return;
+    }
+    if (!mounted) return;
     setState(() => _aiLoading = true);
     try {
       final answer = await ai.analyze(
@@ -136,7 +147,7 @@ class _DecoderScreenState extends ConsumerState<DecoderScreen> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(_aiAnswer!),
+                child: MarkdownText(_aiAnswer!),
               ),
             ),
           ],

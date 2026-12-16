@@ -145,6 +145,11 @@ class UserDataRepository {
 
   Future<void> setOnboardingDone(bool done) => _ds.setOnboardingDone(done);
 
+  Future<Set<String>> getAiConsents() => _ds.getAiConsents();
+
+  Future<void> saveAiConsents(Set<String> providers) =>
+      _ds.saveAiConsents(providers);
+
   Future<String?> getSelectedAiProvider() => _ds.getSelectedAiProvider();
 
   Future<void> setSelectedAiProvider(String providerId) =>

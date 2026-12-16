@@ -107,8 +107,8 @@
     "codeExamples": [
       {
         "language": "dart",
-        "caption": "Un provider Riverpod simple",
-        "code": "final compteurProvider = StateProvider<int>((ref) => 0);\n\n// Dans un widget :\nfinal compteur = ref.watch(compteurProvider);"
+        "caption": "Un compteur avec un Notifier Riverpod",
+        "code": "class Compteur extends Notifier<int> {\n  @override\n  int build() => 0;\n\n  void incrementer() => state++;\n}\n\nfinal compteurProvider = NotifierProvider<Compteur, int>(Compteur.new);\n\n// Dans un widget :\nfinal compteur = ref.watch(compteurProvider);\nref.read(compteurProvider.notifier).incrementer();"
       }
     ],
     "commonConfusions": ["Riverpod n'est pas un fork de Provider malgré le nom proche : c'est une réécriture complète avec une API différente."]
@@ -230,7 +230,7 @@
     "level": "beginner",
     "shortDefinition": "Le système d'exploitation mobile propriétaire développé par Apple pour l'iPhone.",
     "simpleExplanation": "iOS est le système d'exploitation qui fait fonctionner uniquement les iPhone, développé et strictement contrôlé par Apple, contrairement à Android qui tourne sur des appareils de nombreuses marques.",
-    "technicalExplanation": "iOS est un système d'exploitation mobile propriétaire développé par Apple, dérivé de macOS/Darwin (lui-même basé sur Unix), exclusivement destiné aux appareils Apple. Les applications sont historiquement écrites en Objective-C ou Swift, ou via des frameworks multiplateformes (Flutter, React Native), et distribuées exclusivement via l'App Store après validation par Apple.",
+    "technicalExplanation": "iOS est un système d'exploitation mobile propriétaire développé par Apple, dérivé de macOS/Darwin (lui-même basé sur Unix), exclusivement destiné aux appareils Apple. Les applications sont historiquement écrites en Objective-C ou Swift, ou via des frameworks multiplateformes (Flutter, React Native), et distribuées principalement via l'App Store après validation par Apple. D'autres canaux existent : TestFlight pour les tests, la distribution interne en entreprise et, dans l'Union européenne depuis iOS 17.4, des boutiques alternatives.",
     "analogy": "Un système fermé et contrôlé, comparable à un immeuble dont un seul constructeur possède les plans et fabrique tous les appartements lui-même.",
     "whatFor": "Faire fonctionner les iPhone, iPad et autres appareils Apple.",
     "whereEncountered": "Développement mobile natif Apple ou multiplateforme (Flutter, React Native).",
