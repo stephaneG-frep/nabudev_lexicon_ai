@@ -92,9 +92,17 @@ class LearningProgressNotifier
     return ref.read(userDataRepositoryProvider).getLearningProgress();
   }
 
-  Future<void> markCompleted(String pathId, String termId) async {
+  Future<void> setCompleted(
+    String pathId,
+    String termId, {
+    required bool completed,
+  }) async {
     final repo = ref.read(userDataRepositoryProvider);
-    state = AsyncData(await repo.markTermCompleted(pathId, termId));
+    state = AsyncData(
+      completed
+          ? await repo.markTermCompleted(pathId, termId)
+          : await repo.unmarkTermCompleted(pathId, termId),
+    );
   }
 }
 

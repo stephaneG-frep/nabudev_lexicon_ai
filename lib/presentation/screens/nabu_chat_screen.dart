@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/providers/repository_providers.dart';
+import '../../core/utils/question_matcher.dart';
 import '../../data/ai/ai_provider.dart';
 import '../../data/models/dev_term.dart';
 import 'comparator_screen.dart';
@@ -79,62 +80,78 @@ class _NabuChatScreenState extends ConsumerState<NabuChatScreen> {
     });
     _scrollToBottom();
 
-    final repo = ref.read(termRepositoryProvider);
-    final results = repo.search(trimmed);
-    final localMatch = results.isNotEmpty ? results.first : null;
+    final match = matchQuestion(
+      trimmed,
+      ref.read(termRepositoryProvider).allTerms,
+    );
+    final ai = ref.read(aiProviderProvider);
+    if (match.terms.isNotEmpty) _lastTerm = match.terms.first;
 
-    if (localMatch != null) {
-      _lastTerm = localMatch;
-      final related = repo.relatedOf(localMatch);
+    // Le lexique répond seul aux demandes de définition. Une question plus
+    // large va à l'IA, ou au lexique faute d'IA configurée.
+    if (match.coversQuestion || (match.terms.isNotEmpty && !ai.isAvailable)) {
       setState(() {
-        _messages.add(
-          _ChatMessage(
-            role: _Role.assistant,
-            text:
-                '🗂️ Dans le lexique local — **${localMatch.name}**\n\n'
-                '${localMatch.shortDefinition}\n\n${localMatch.simpleExplanation}',
-            term: localMatch,
-            relatedTerms: related,
-          ),
-        );
+        _messages.add(_localAnswer(match.terms));
         _loading = false;
       });
       _scrollToBottom();
       return;
     }
 
-    final ai = ref.read(aiProviderProvider);
+    _ChatMessage reply;
     try {
+      final context = match.terms
+          .map((t) => '\n- ${t.name} : ${t.shortDefinition}')
+          .join();
       final answer = await ai.generate(
         'Tu es Nabu, assistant pédagogique pour développeurs francophones. '
-        'Réponds en français, de façon claire et concise, à cette question : "$trimmed"',
+        'Réponds en français, de façon claire et concise, à cette question : "$trimmed"'
+        '${context.isEmpty ? '' : '\nDéfinitions du lexique local :$context'}',
       );
-      setState(() {
-        _messages.add(_ChatMessage(role: _Role.assistant, text: answer));
-        _loading = false;
-      });
+      reply = _ChatMessage(
+        role: _Role.assistant,
+        text: answer,
+        relatedTerms: match.terms,
+      );
     } on AIUnavailableException {
-      setState(() {
-        _messages.add(
-          _ChatMessage(
-            role: _Role.assistant,
-            text:
-                "Je n'ai rien trouvé dans le lexique local pour ça, et aucune IA n'est "
-                'configurée pour aller plus loin. Tu peux ajouter une clé API dans '
-                'Profil → Réglages, ou reformuler ta question avec un terme plus précis.',
-          ),
-        );
-        _loading = false;
-      });
+      reply = _ChatMessage(
+        role: _Role.assistant,
+        text:
+            "Je n'ai rien trouvé dans le lexique local pour ça, et aucune IA n'est "
+            'configurée pour aller plus loin. Tu peux ajouter une clé API dans '
+            'Profil → Réglages, ou reformuler ta question avec un terme plus précis.',
+      );
     } catch (e) {
-      setState(() {
-        _messages.add(
-          _ChatMessage(role: _Role.assistant, text: 'Erreur IA : $e'),
-        );
-        _loading = false;
-      });
+      reply = _ChatMessage(role: _Role.assistant, text: 'Erreur IA : $e');
     }
+    if (!mounted) return;
+    setState(() {
+      _messages.add(reply);
+      _loading = false;
+    });
     _scrollToBottom();
+  }
+
+  _ChatMessage _localAnswer(List<DevTerm> terms) {
+    if (terms.length == 1) {
+      final term = terms.single;
+      return _ChatMessage(
+        role: _Role.assistant,
+        text:
+            '🗂️ Dans le lexique local — ${term.name}\n\n'
+            '${term.shortDefinition}\n\n${term.simpleExplanation}',
+        term: term,
+        relatedTerms: ref.read(termRepositoryProvider).relatedOf(term),
+      );
+    }
+    return _ChatMessage(
+      role: _Role.assistant,
+      text: [
+        '🗂️ Dans le lexique local',
+        for (final term in terms) '${term.name} : ${term.shortDefinition}',
+      ].join('\n\n'),
+      relatedTerms: terms,
+    );
   }
 
   Future<void> _quickAction(String angle) async {

@@ -79,6 +79,21 @@ void main() {
       expect(topIds.any((id) => id == 'toolchain' || id == 'gradle' || id == 'sdk' || id == 'android-os'), isTrue);
     });
 
+    test('typing the exact name of any term puts it first', () {
+      final misplaced = <String>[];
+      for (final term in repo.allTerms) {
+        final first = repo.search(term.name).first;
+        if (first.name != term.name) misplaced.add('${term.id} -> ${first.id}');
+      }
+      expect(misplaced, isEmpty);
+    });
+
+    test('tells C, C++ and C# apart', () {
+      expect(repo.search('C').first.id, 'c');
+      expect(repo.search('C++').first.id, 'cpp');
+      expect(repo.search('C#').first.id, 'csharp');
+    });
+
     test('returns nothing for an empty query', () {
       expect(repo.search(''), isEmpty);
     });
