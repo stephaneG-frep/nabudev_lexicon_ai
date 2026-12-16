@@ -40,15 +40,31 @@ class SearchUtils {
     return buffer.toString().replaceAll(RegExp(r'\s+'), ' ');
   }
 
-  /// Retire toute ponctuation pour ne garder que lettres/chiffres/espaces.
+  /// Mots grammaticaux ignorés par la recherche (sous leur forme normalisée).
+  static const Set<String> stopWords = {
+    'a', 'au', 'aux', 'avec', 'ca', 'ce', 'cela', 'ces', 'cest', 'cet',
+    'cette', 'd', 'dans', 'de', 'des', 'du', 'elle', 'en', 'entre', 'es',
+    'est', 'et', 'il', 'ils', 'je', 'l', 'la', 'le', 'les', 'ma', 'me',
+    'mes', 'moi', 'mon', 'nous', 'on', 'ou', 'par', 'pour', 'qu', 'que',
+    'quel', 'quelle', 'quelles', 'quels', 'qui', 'quoi', 'sa', 'se', 'ses',
+    'son', 'sont', 'sur', 'ta', 'te', 'tes', 'toi', 'ton', 'tu', 'un',
+    'une', 'vous', //
+  };
+
+  static final RegExp _alphanumeric = RegExp('[a-z0-9]');
+
+  /// Retire la ponctuation d'un texte déjà normalisé. `+` et `#` sont gardés
+  /// pour distinguer « C », « C++ » et « C# ».
   static String stripPunctuation(String input) {
-    return input.replaceAll(RegExp(r'[^\w\s]', unicode: true), ' ');
+    return input.replaceAll(RegExp(r'[^a-z0-9_\s+#]'), ' ');
   }
 
   static List<String> tokenize(String input) {
-    return normalize(stripPunctuation(input))
+    // Normaliser d'abord : une fois les accents retirés, les lettres ne
+    // risquent plus d'être prises pour de la ponctuation.
+    return stripPunctuation(normalize(input))
         .split(' ')
-        .where((t) => t.isNotEmpty)
+        .where(_alphanumeric.hasMatch)
         .toList();
   }
 

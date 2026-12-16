@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Nécessaire aux appels IA optionnels. Les manifestes debug/profile la
+         déclarent aussi, mais ils ne s'appliquent pas au build release. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="nabudev_lexicon_ai"
         android:name="${applicationName}"

@@ -23,6 +23,10 @@ void main() {
       ]);
     });
 
+    test('keeps accented words whole, as well as C++ and C#', () {
+      expect(SearchUtils.tokenize('Dépôt, C++ & C# !'), ['depot', 'c++', 'c#']);
+    });
+
     test('returns empty list for blank input', () {
       expect(SearchUtils.tokenize('   '), isEmpty);
     });

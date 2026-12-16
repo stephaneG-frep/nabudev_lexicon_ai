@@ -1,9 +1,7 @@
-import 'dart:convert';
-
 import 'package:http/http.dart' as http;
 
+import 'ai_http.dart';
 import 'ai_provider.dart';
-import 'anthropic_ai_provider.dart' show extractAIErrorMessage;
 
 /// Implémentation [AIProvider] générique pour les API qui suivent le format
 /// "chat completions" popularisé par OpenAI (`{model, messages}` en entrée,
@@ -35,39 +33,25 @@ class OpenAICompatibleAIProvider extends AIProvider {
   @override
   Future<String> generate(String prompt) async {
     if (!isAvailable) throw const AIUnavailableException();
-    try {
-      final response = await _client.post(
-        _endpoint,
-        headers: {
-          'content-type': 'application/json',
-          'authorization': 'Bearer $_apiKey',
-        },
-        body: json.encode({
-          'model': _model,
-          'max_tokens': 600,
-          'messages': [
-            {'role': 'user', 'content': prompt},
-          ],
-        }),
-      );
-      if (response.statusCode != 200) {
-        throw AIRequestException(
-          'Erreur IA (${response.statusCode}) : ${extractAIErrorMessage(response.body)}',
-        );
-      }
-      final decoded = json.decode(utf8.decode(response.bodyBytes));
-      final choices = decoded['choices'] as List?;
-      if (choices == null || choices.isEmpty) {
-        throw const AIRequestException('Réponse IA vide.');
-      }
-      final message =
-          (choices.first as Map<String, dynamic>)['message']
-              as Map<String, dynamic>?;
-      return message?['content'] as String? ?? '';
-    } on AIRequestException {
-      rethrow;
-    } catch (e) {
-      throw AIRequestException('Impossible de contacter le service IA : $e');
+    final decoded = await postAiJson(
+      _client,
+      _endpoint,
+      headers: {'authorization': 'Bearer $_apiKey'},
+      body: {
+        'model': _model,
+        'max_tokens': 600,
+        'messages': [
+          {'role': 'user', 'content': prompt},
+        ],
+      },
+    );
+    final choices = decoded['choices'] as List?;
+    if (choices == null || choices.isEmpty) {
+      throw const AIRequestException('Réponse IA vide.');
     }
+    final message =
+        (choices.first as Map<String, dynamic>)['message']
+            as Map<String, dynamic>?;
+    return message?['content'] as String? ?? '';
   }
 }

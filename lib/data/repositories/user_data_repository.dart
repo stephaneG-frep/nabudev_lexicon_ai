@@ -119,6 +119,16 @@ class UserDataRepository {
     return progress;
   }
 
+  Future<Map<String, List<String>>> unmarkTermCompleted(
+    String pathId,
+    String termId,
+  ) async {
+    final progress = await _ds.getLearningProgress();
+    progress[pathId]?.remove(termId);
+    await _ds.saveLearningProgress(progress);
+    return progress;
+  }
+
   // --- Quiz --------------------------------------------------------------
 
   Future<List<QuizResult>> getQuizResults() => _ds.getQuizResults();

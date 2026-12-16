@@ -50,9 +50,13 @@ class LearningPathScreen extends ConsumerWidget {
                 ),
                 trailing: Checkbox(
                   value: completed.contains(terms[i].id),
-                  onChanged: (_) => ref
+                  onChanged: (checked) => ref
                       .read(learningProgressProvider.notifier)
-                      .markCompleted(path.id, terms[i].id),
+                      .setCompleted(
+                        path.id,
+                        terms[i].id,
+                        completed: checked ?? false,
+                      ),
                 ),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute(
